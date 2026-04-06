@@ -1,0 +1,70 @@
+{
+  "common": {
+    "appName": "Asaan Dealing",
+    "loading": "Load ho raha hai...",
+    "error": "Kuch ghalat ho gaya",
+    "retry": "Dobara koshish karein",
+    "cancel": "Mansookh karein",
+    "confirm": "Tasdeeq karein",
+    "save": "Mehfooz karein",
+    "delete": "Hatao",
+    "edit": "Tabdeel karein",
+    "back": "Wapas",
+    "next": "Aagay",
+    "done": "Mukammal",
+    "yes": "Haan",
+    "no": "Nahi",
+    "search": "Talaash karein",
+    "noResults": "Koi natija nahi mila"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Password bhool gaye?",
+    "dontHaveAccount": "Account nahi hai?",
+    "alreadyHaveAccount": "Pehle se account hai?",
+    "createAccount": "Account banayein"
+  },
+  "home": {
+    "welcomeTo": "Khush Aamdeed",
+    "title": "Asaan Dealing",
+    "tagline": "آپ کے بھروسے کا پلیٹ فارم",
+    "subtitle": "Aapka bharosemand dealing platform",
+    "underDev": "App abhi ban rahi hai",
+    "selectLang": "Zabaan chunein"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Zabaan",
+    "theme": "Theme",
+    "notifications": "Notifications",
+    "about": "Hamare baare mein",
+    "version": "Version"
+  },
+  "language": {
+    "title": "Zabaan chunein",
+    "english": "Angrezi",
+    "urdu": "Urdu",
+    "romanUrdu": "Roman Urdu",
+    "restartRequired": "Nayi zabaan lagoo karne ke liye app dobara shuru hogi",
+    "changed": "Zabaan kamyabi se tabdeel ho gayi"
+  },
+  "property": {
+    "title": "Properties",
+    "buy": "Kharidein",
+    "sell": "Bechain",
+    "rent": "Kiraye par lein",
+    "price": "Qeemat",
+    "location": "Jagah",
+    "area": "Raqba",
+    "bedrooms": "Kamray",
+    "bathrooms": "Bathroom",
+    "viewDetails": "Tafseel dekhein",
+    "contactAgent": "Agent se rabta",
+    "addListing": "Ishtihaar shamil karein",
+    "myListings": "Mere ishtihaaraat"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "common": {
+    "appName": "Asaan Dealing",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try Again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "noResults": "No results found"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot Password?",
+    "dontHaveAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "createAccount": "Create Account"
+  },
+  "home": {
+    "welcomeTo": "Welcome to",
+    "title": "Asaan Dealing",
+    "tagline": "آپ کے بھروسے کا پلیٹ فارم",
+    "subtitle": "Your Trusted Dealing Platform",
+    "underDev": "App is under development",
+    "selectLang": "Select Language"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "notifications": "Notifications",
+    "about": "About",
+    "version": "Version"
+  },
+  "language": {
+    "title": "Select Language",
+    "english": "English",
+    "urdu": "Urdu",
+    "romanUrdu": "Roman Urdu",
+    "restartRequired": "App will restart to apply new language",
+    "changed": "Language changed successfully"
+  },
+  "property": {
+    "title": "Properties",
+    "buy": "Buy",
+    "sell": "Sell",
+    "rent": "Rent",
+    "price": "Price",
+    "location": "Location",
+    "area": "Area",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "viewDetails": "View Details",
+    "contactAgent": "Contact Agent",
+    "addListing": "Add Listing",
+    "myListings": "My Listings"
+  }
+}

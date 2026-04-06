@@ -1,0 +1,70 @@
+{
+  "common": {
+    "appName": "آسان ڈیلنگ",
+    "loading": "لوڈ ہو رہا ہے...",
+    "error": "کچھ غلط ہو گیا",
+    "retry": "دوبارہ کوشش کریں",
+    "cancel": "منسوخ کریں",
+    "confirm": "تصدیق کریں",
+    "save": "محفوظ کریں",
+    "delete": "حذف کریں",
+    "edit": "ترمیم کریں",
+    "back": "واپس",
+    "next": "آگے",
+    "done": "مکمل",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "search": "تلاش کریں",
+    "noResults": "کوئی نتیجہ نہیں ملا"
+  },
+  "auth": {
+    "login": "لاگ ان",
+    "logout": "لاگ آؤٹ",
+    "signup": "سائن اپ",
+    "email": "ای میل",
+    "password": "پاس ورڈ",
+    "forgotPassword": "پاس ورڈ بھول گئے؟",
+    "dontHaveAccount": "اکاؤنٹ نہیں ہے؟",
+    "alreadyHaveAccount": "پہلے سے اکاؤنٹ ہے؟",
+    "createAccount": "اکاؤنٹ بنائیں"
+  },
+  "home": {
+    "welcomeTo": "خوش آمدید",
+    "title": "آسان ڈیلنگ",
+    "tagline": "آپ کے بھروسے کا پلیٹ فارم",
+    "subtitle": "آپ کا قابل اعتماد پراپرٹی پلیٹ فارم",
+    "underDev": "ایپ زیر تعمیر ہے",
+    "selectLang": "زبان منتخب کریں"
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "language": "زبان",
+    "theme": "تھیم",
+    "notifications": "اطلاعات",
+    "about": "ہمارے بارے میں",
+    "version": "ورژن"
+  },
+  "language": {
+    "title": "زبان منتخب کریں",
+    "english": "انگریزی",
+    "urdu": "اردو",
+    "romanUrdu": "رومن اردو",
+    "restartRequired": "نئی زبان لاگو کرنے کے لیے ایپ دوبارہ شروع ہوگی",
+    "changed": "زبان کامیابی سے تبدیل ہو گئی"
+  },
+  "property": {
+    "title": "پراپرٹیز",
+    "buy": "خریدیں",
+    "sell": "بیچیں",
+    "rent": "کرایہ پر لیں",
+    "price": "قیمت",
+    "location": "مقام",
+    "area": "رقبہ",
+    "bedrooms": "کمرے",
+    "bathrooms": "باتھ روم",
+    "viewDetails": "تفصیل دیکھیں",
+    "contactAgent": "ایجنٹ سے رابطہ",
+    "addListing": "اشتہار شامل کریں",
+    "myListings": "میرے اشتہارات"
+  }
+}

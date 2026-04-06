@@ -1,0 +1,7 @@
+export const APP_NAME = 'Asaan Dealing';
+export const APP_SLUG = 'asaan-dealing-app';
+export const APP_VERSION = '1.0.0';
+export const APP_BUNDLE_ID = 'com.tacticminds.asaandealing';
+
+export const SUPPORTED_LANGUAGES = ['en', 'ur'] as const;
+export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
