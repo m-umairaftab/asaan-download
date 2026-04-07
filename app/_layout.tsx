@@ -1,6 +1,7 @@
 import i18n from '@/localization';
 import { persistor, selectLanguage, store, useAppSelector } from '@/store';
 import { ThemeProvider } from '@/theme';
+import { AnimatedSplash } from '@/components/ui/splash/AnimatedSplash';
 import {
   Inter_100Thin,
   Inter_200ExtraLight,
@@ -17,16 +18,15 @@ import { NotoNastaliqUrdu_400Regular } from '@expo-google-fonts/noto-nastaliq-ur
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
+// Keep native splash visible while JS + fonts are still loading.
 SplashScreen.preventAutoHideAsync();
 
 // ─── I18n Sync ────────────────────────────────────────────────────────────────
-// Listens to Redux language state (rehydrated by persist) and syncs i18n + RTL.
-
-// Sync i18n translations with Redux language state (RTL handled inside ThemeProvider)
+// Syncs i18n translations with Redux language state (RTL handled in ThemeProvider).
 function I18nSync() {
   const language = useAppSelector(selectLanguage);
 
@@ -38,7 +38,6 @@ function I18nSync() {
 }
 
 // ─── App Content ──────────────────────────────────────────────────────────────
-
 function AppContent() {
   const [fontsLoaded, fontError] = useFonts({
     Inter_100Thin,
@@ -53,28 +52,35 @@ function AppContent() {
     NotoNastaliqUrdu_400Regular,
   });
 
-  useEffect(() => {
-    if (fontsLoaded || fontError) {
-      SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, fontError]);
+  // Controls whether the animated splash overlay is still visible.
+  // AnimatedSplash itself calls SplashScreen.hideAsync() immediately on mount,
+  // then runs its entrance animation, then calls onFinished → splashDone = true.
+  const [splashDone, setSplashDone] = useState(false);
 
+  // While fonts are still loading, return null — native splash keeps showing.
   if (!fontsLoaded && !fontError) return null;
 
   return (
     <ThemeProvider>
       <I18nSync />
       <StatusBar style="auto" />
+
+      {/* Main app navigation */}
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="+not-found" />
       </Stack>
+
+      {/* ── Animated splash overlay ──────────────────────────────────────────
+          Lives inside ThemeProvider → has access to correct dark/light colors.
+          Calls SplashScreen.hideAsync() instantly on mount so native splash
+          is replaced seamlessly by this themed overlay, then animates out. */}
+      {!splashDone && <AnimatedSplash onFinished={() => setSplashDone(true)} />}
     </ThemeProvider>
   );
 }
 
 // ─── Root Layout ──────────────────────────────────────────────────────────────
-
 export default function RootLayout() {
   return (
     <Provider store={store}>

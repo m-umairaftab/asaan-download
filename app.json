@@ -33,10 +33,10 @@
           "image": "./assets/images/asaan_dealing.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#DEE4EA",
+          "backgroundColor": "#FAFCFE",
           "dark": {
             "image": "./assets/images/asaan_dealing.png",
-            "backgroundColor": "#DEE4EA"
+            "backgroundColor": "#151718"
           }
         }
       ]
