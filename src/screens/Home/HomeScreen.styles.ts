@@ -8,7 +8,6 @@ export const ScreenRoot = Styled(SafeAreaView)({
 
 export const TopControls = Styled(View)({
   position: 'absolute',
-  top: 48,
   right: 20,
   zIndex: 10,
   flexDirection: 'row',
