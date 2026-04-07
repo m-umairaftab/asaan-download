@@ -1,8 +1,10 @@
+export const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://localhost:3000/';
+export const SOCKET_URL = process.env.EXPO_PUBLIC_SOCKET_URL ?? 'http://localhost:3000/asaan_dealing';
+
 export const envConfig = {
-  apiUrl: process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api',
-  imageBaseUrl: process.env.EXPO_PUBLIC_IMAGE_BASE_URL || 'http://localhost:3000/images',
-  appEnv: process.env.EXPO_PUBLIC_APP_ENV || 'development',
-  isDevelopment: process.env.EXPO_PUBLIC_APP_ENV !== 'production',
+  baseUrl: BASE_URL,
+  socketUrl: SOCKET_URL,
+  isDevelopment: process.env.NODE_ENV !== 'production',
 };
 
 export default envConfig;

@@ -26,7 +26,6 @@ export const ActionPill = Styled(Pressable)({
 
 export const ActionPillLabel = Styled(Text)({
   fontSize: 10,
-  lineHeight: 16,
 });
 
 export const IconCircleButton = Styled(Pressable)({
@@ -47,16 +46,10 @@ export const ModalCard = Styled(Pressable)({
   borderRadius: 20,
   padding: 8,
   minWidth: 240,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 8 },
-  shadowOpacity: 0.15,
-  shadowRadius: 20,
-  elevation: 10,
 });
 
 export const ModalHeading = Styled(Text)({
   fontSize: 10,
-  lineHeight: 16,
   textTransform: 'uppercase',
   letterSpacing: 1.2,
   paddingHorizontal: 12,
@@ -76,7 +69,6 @@ export const LanguageOption = Styled(Pressable)({
 
 export const OptionHint = Styled(Text)({
   fontSize: 10,
-  lineHeight: 16,
 });
 
 export const MainContent = Styled(View)({
@@ -112,20 +104,17 @@ export const LogoImage = Styled(Image)({
 
 export const WelcomeText = Styled(Text)({
   fontSize: 12,
-  lineHeight: 18,
   marginBottom: 4,
 });
 
 export const TitleText = Styled(Text)({
   fontSize: 34,
-  lineHeight: 40,
   textAlign: 'center',
   marginBottom: 8,
 });
 
 export const SubtitleText = Styled(Text)({
   fontSize: 12,
-  lineHeight: 18,
   textAlign: 'center',
 });
 
@@ -159,7 +148,6 @@ export const UnderDevDot = Styled(View)({
 
 export const VersionText = Styled(Text)({
   fontSize: 10,
-  lineHeight: 16,
   position: 'absolute',
   bottom: 40,
 });

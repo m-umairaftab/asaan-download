@@ -151,7 +151,16 @@ export function HomeScreen() {
           onPress={() => setShowLangPicker(false)}
         >
           <ModalCard
-            style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}
+            style={{
+              backgroundColor: colors.surface,
+              borderWidth: 1,
+              borderColor: colors.border,
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 8 },
+              shadowOpacity: 0.15,
+              shadowRadius: 20,
+              elevation: 10,
+            }}
           >
             <ModalHeading style={{ fontFamily: fonts.medium, color: colors.textMuted }}>
               {t('home.selectLang')}

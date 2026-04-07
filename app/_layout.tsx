@@ -21,6 +21,7 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
+import Toast from 'react-native-toast-message';
 
 // Keep native splash visible while JS + fonts are still loading.
 SplashScreen.preventAutoHideAsync();
@@ -76,6 +77,9 @@ function AppContent() {
           Calls SplashScreen.hideAsync() instantly on mount so native splash
           is replaced seamlessly by this themed overlay, then animates out. */}
       {!splashDone && <AnimatedSplash onFinished={() => setSplashDone(true)} />}
+
+      {/* ── Toast notifications — must be last child so it renders on top ── */}
+      <Toast />
     </ThemeProvider>
   );
 }

@@ -3,7 +3,7 @@
  * Language types and config definitions for the app.
  */
 
-import { fonts } from '@/theme';
+import { fonts } from '@/theme/theme';
 
 export type AppLanguage = 'en' | 'ur' | 'roman';
 
@@ -27,7 +27,7 @@ export const LANGUAGE_CONFIGS: Record<AppLanguage, LanguageConfig> = {
     label: 'Urdu',
     nativeLabel: 'اردو',
     isRTL: true,
-    fontFamily: fonts.urdu,  // ← from theme, not hardcoded string
+    fontFamily: fonts.urdu,
   },
   roman: {
     code: 'roman',
