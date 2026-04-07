@@ -2,6 +2,7 @@ import Axios, { AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestCo
 import { storage } from '@/utils/storage';
 import { BASE_URL } from './envConfig';
 import { handleAuthError } from '@/utils/authErrorHandler';
+import { logger } from '@/utils/logger';
 
 // ─── Axios Instance ───────────────────────────────────────────────────────────
 
@@ -41,7 +42,7 @@ axios.interceptors.response.use(
     // Log 5xx server errors
     const status = error.response?.status ?? 0;
     if (status >= 500) {
-      console.error('[API] Server error:', error.message);
+      logger.error('[API] Server error:', error.message);
     }
 
     return Promise.reject(error);

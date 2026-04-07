@@ -1,5 +1,6 @@
 import { storage } from './storage';
 import { errorToast } from '@/config/toast';
+import { logger } from './logger';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -54,7 +55,7 @@ export const handleTokenExpiration = async (_error?: unknown): Promise<void> => 
     //   router.replace('/login');
 
   } catch (err) {
-    console.error('[AuthHandler] Logout failed:', err);
+    logger.error('[AuthHandler] Logout failed:', err);
     // Even if logout fails, token is already cleared above
   }
   // NOTE: isHandlingError intentionally stays `true` until app restarts,

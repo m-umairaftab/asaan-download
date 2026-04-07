@@ -24,6 +24,8 @@ import { PersistGate } from 'redux-persist/integration/react';
 import Toast from 'react-native-toast-message';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/config/reactQuery';
+import { storage } from '@/utils/storage';
+import { ErrorBoundary } from '@/components/ui';
 
 // Keep native splash visible while JS + fonts are still loading.
 SplashScreen.preventAutoHideAsync();
@@ -60,6 +62,11 @@ function AppContent() {
   // then runs its entrance animation, then calls onFinished → splashDone = true.
   const [splashDone, setSplashDone] = useState(false);
 
+  // Load token from SecureStore into memory cache on startup
+  useEffect(() => {
+    storage.loadToken();
+  }, []);
+
   // While fonts are still loading, return null — native splash keeps showing.
   if (!fontsLoaded && !fontError) return null;
 
@@ -89,13 +96,15 @@ function AppContent() {
 // ─── Root Layout ──────────────────────────────────────────────────────────────
 export default function RootLayout() {
   return (
-    <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        {/* PersistGate waits for AsyncStorage to rehydrate Redux state before rendering */}
-        <PersistGate loading={null} persistor={persistor}>
-          <AppContent />
-        </PersistGate>
-      </QueryClientProvider>
-    </Provider>
+    <ErrorBoundary>
+      <Provider store={store}>
+        <QueryClientProvider client={queryClient}>
+          {/* PersistGate waits for AsyncStorage to rehydrate Redux state before rendering */}
+          <PersistGate loading={null} persistor={persistor}>
+            <AppContent />
+          </PersistGate>
+        </QueryClientProvider>
+      </Provider>
+    </ErrorBoundary>
   );
 }
