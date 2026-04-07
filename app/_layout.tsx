@@ -22,6 +22,8 @@ import React, { useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import Toast from 'react-native-toast-message';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from '@/config/reactQuery';
 
 // Keep native splash visible while JS + fonts are still loading.
 SplashScreen.preventAutoHideAsync();
@@ -88,10 +90,12 @@ function AppContent() {
 export default function RootLayout() {
   return (
     <Provider store={store}>
-      {/* PersistGate waits for AsyncStorage to rehydrate Redux state before rendering */}
-      <PersistGate loading={null} persistor={persistor}>
-        <AppContent />
-      </PersistGate>
+      <QueryClientProvider client={queryClient}>
+        {/* PersistGate waits for AsyncStorage to rehydrate Redux state before rendering */}
+        <PersistGate loading={null} persistor={persistor}>
+          <AppContent />
+        </PersistGate>
+      </QueryClientProvider>
     </Provider>
   );
 }
