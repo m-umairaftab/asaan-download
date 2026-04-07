@@ -1,7 +1,6 @@
-import { Tabs } from 'expo-router';
+import { Typography, useTheme } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '@/theme';
-import { Typography } from '@/theme';
+import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
   const { colors } = useTheme();
@@ -10,21 +9,21 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor:   colors.tabActive,
+        tabBarActiveTintColor: colors.tabActive,
         tabBarInactiveTintColor: colors.tabInactive,
         tabBarStyle: {
           backgroundColor: colors.tabBar,
-          borderTopColor:  colors.tabBarBorder,
-          borderTopWidth:  1,
-          paddingTop:      4,
-          paddingBottom:   8,
-          height:          64,
+          borderTopColor: colors.tabBarBorder,
+          borderTopWidth: 1,
+          paddingTop: 4,
+          paddingBottom: 8,
+          height: 64,
         },
         tabBarLabelStyle: {
           ...(Typography.caption as object),
           fontFamily: 'Inter_600SemiBold',
           fontWeight: '600',
-          marginTop:   2,
+          marginTop: 2,
         },
       }}
     >
@@ -33,11 +32,7 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              color={color}
-              size={22}
-            />
+            <Ionicons name={focused ? 'home' : 'home-outline'} color={color} size={22} />
           ),
         }}
       />

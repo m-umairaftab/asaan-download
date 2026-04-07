@@ -1,9 +1,7 @@
-import React, { useEffect } from 'react'
-import { Stack } from 'expo-router'
-import { StatusBar } from 'expo-status-bar'
-import * as SplashScreen from 'expo-splash-screen'
+import i18n from '@/localization';
+import { persistor, selectLanguage, store, useAppSelector } from '@/store';
+import { ThemeProvider } from '@/theme';
 import {
-  useFonts,
   Inter_100Thin,
   Inter_200ExtraLight,
   Inter_300Light,
@@ -13,29 +11,30 @@ import {
   Inter_700Bold,
   Inter_800ExtraBold,
   Inter_900Black,
-} from '@expo-google-fonts/inter'
-import { NotoNastaliqUrdu_400Regular } from '@expo-google-fonts/noto-nastaliq-urdu'
-import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
-import i18n from '@/localization'
-import { store, persistor, useAppSelector, selectLanguage } from '@/store'
-import { ThemeProvider } from '@/theme'
-import '../global.css'
+  useFonts,
+} from '@expo-google-fonts/inter';
+import { NotoNastaliqUrdu_400Regular } from '@expo-google-fonts/noto-nastaliq-urdu';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect } from 'react';
+import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
 
-SplashScreen.preventAutoHideAsync()
+SplashScreen.preventAutoHideAsync();
 
 // ─── I18n Sync ────────────────────────────────────────────────────────────────
 // Listens to Redux language state (rehydrated by persist) and syncs i18n + RTL.
 
 // Sync i18n translations with Redux language state (RTL handled inside ThemeProvider)
 function I18nSync() {
-  const language = useAppSelector(selectLanguage)
+  const language = useAppSelector(selectLanguage);
 
   useEffect(() => {
-    i18n.changeLanguage(language)
-  }, [language])
+    i18n.changeLanguage(language);
+  }, [language]);
 
-  return null
+  return null;
 }
 
 // ─── App Content ──────────────────────────────────────────────────────────────
@@ -52,15 +51,15 @@ function AppContent() {
     Inter_800ExtraBold,
     Inter_900Black,
     NotoNastaliqUrdu_400Regular,
-  })
+  });
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
-      SplashScreen.hideAsync()
+      SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError])
+  }, [fontsLoaded, fontError]);
 
-  if (!fontsLoaded && !fontError) return null
+  if (!fontsLoaded && !fontError) return null;
 
   return (
     <ThemeProvider>
@@ -71,7 +70,7 @@ function AppContent() {
         <Stack.Screen name="+not-found" />
       </Stack>
     </ThemeProvider>
-  )
+  );
 }
 
 // ─── Root Layout ──────────────────────────────────────────────────────────────
@@ -84,5 +83,5 @@ export default function RootLayout() {
         <AppContent />
       </PersistGate>
     </Provider>
-  )
+  );
 }

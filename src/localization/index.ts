@@ -8,12 +8,14 @@
  *   <Text>{t('home.welcome')}</Text>
  */
 
-import i18n from 'i18next';
+import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import en from './translations/en.json';
-import ur from './translations/ur.json';
 import roman from './translations/roman.json';
+import ur from './translations/ur.json';
+
+const i18n = createInstance();
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -21,8 +23,8 @@ i18n.use(initReactI18next).init({
     ur: { translation: ur },
     roman: { translation: roman },
   },
-  lng: 'en',           // default language
-  fallbackLng: 'en',   // fallback if key missing
+  lng: 'en', // default language
+  fallbackLng: 'en', // fallback if key missing
   ns: ['translation'],
   defaultNS: 'translation',
   interpolation: {

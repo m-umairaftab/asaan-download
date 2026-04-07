@@ -10,73 +10,139 @@
  *   const { colors, isDark, toggleTheme, scriptFont, isRTL } = useTheme();
  */
 
-import React, { createContext, useContext, useCallback } from 'react';
-import { useColorScheme } from 'nativewind';
-import { lightColors, darkColors, fonts } from './theme';
-import type { TColors } from './theme';
-import { useAppSelector } from '@/store/store';
-import { selectLanguage } from '@/store/global/selector';
 import { LANGUAGE_CONFIGS } from '@/localization/types';
+import { setThemeMode } from '@/store/global/action';
+import { selectLanguage, selectThemeMode } from '@/store/global/selector';
+import { useAppDispatch, useAppSelector } from '@/store/store';
+import React, { createContext, useCallback, useContext, useMemo } from 'react';
+import { useColorScheme as useSystemColorScheme } from 'react-native';
+import { ThemeProvider as StyledThemeProvider } from 'styled-components/native';
+import type { TColors } from './theme';
+import {
+  darkColors,
+  duration,
+  fonts,
+  fontSize,
+  fontWeight,
+  lightColors,
+  radius,
+  shadows,
+  spacing,
+} from './theme';
 
 // ─── Enum ─────────────────────────────────────────────────────────────────────
 export enum ThemeMode {
-  Light  = 'light',
-  Dark   = 'dark',
+  Light = 'light',
+  Dark = 'dark',
+  /** Follows device system preference (stored as null in Redux) */
   System = 'system',
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type TThemeStore = {
-  colors:      TColors;
-  isDark:      boolean;
-  mode:        ThemeMode.Light | ThemeMode.Dark;
+  colors: TColors;
+  isDark: boolean;
+  /** Resolved mode (never System — always Light or Dark after resolution) */
+  mode: ThemeMode.Light | ThemeMode.Dark;
+  /** The user's explicit choice, including System/Device option */
+  themePreference: ThemeMode;
   toggleTheme: () => void;
-  setTheme:    (mode: ThemeMode.Light | ThemeMode.Dark) => void;
+  setTheme: (mode: ThemeMode) => void;
   /** Script-appropriate font. Urdu → NotoNastaliqUrdu, others → Inter */
-  scriptFont:  string;
+  scriptFont: string;
   /** true when active language is RTL (e.g. Urdu) */
-  isRTL:       boolean;
+  isRTL: boolean;
 };
+
+type TStyledTheme = {
+  colors: TColors;
+  isDark: boolean;
+  mode: ThemeMode.Light | ThemeMode.Dark;
+  fonts: typeof fonts;
+  spacing: typeof spacing;
+  radius: typeof radius;
+  fontSize: typeof fontSize;
+  fontWeight: typeof fontWeight;
+  shadows: typeof shadows;
+  duration: typeof duration;
+};
+
+export type { TStyledTheme };
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 const ThemeCtx = createContext<TThemeStore | null>(null);
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const { colorScheme, setColorScheme } = useColorScheme();
+  const dispatch = useAppDispatch();
+  const systemColorScheme = useSystemColorScheme();
+  const systemMode = systemColorScheme === 'dark' ? ThemeMode.Dark : ThemeMode.Light;
+  const manualMode = useAppSelector(selectThemeMode);
 
   // Language from Redux (persisted via redux-persist)
-  const language    = useAppSelector(selectLanguage);
-  const langConfig  = LANGUAGE_CONFIGS[language];
-  const isRTL       = langConfig.isRTL;
+  const language = useAppSelector(selectLanguage);
+  const langConfig = LANGUAGE_CONFIGS[language];
+  const isRTL = langConfig.isRTL;
   // Urdu uses NotoNastaliqUrdu; all others fall back to Inter regular
-  const scriptFont  = langConfig.fontFamily ?? fonts.regular;
+  const scriptFont = langConfig.fontFamily ?? fonts.regular;
 
-  const isDark  = colorScheme === 'dark';
-  const colors  = isDark ? darkColors : lightColors;
+  // null in Redux means System/Device mode
+  const themePreference: ThemeMode = manualMode ?? ThemeMode.System;
+  const mode: ThemeMode.Light | ThemeMode.Dark =
+    themePreference === ThemeMode.System ? systemMode : themePreference;
+  const isDark = mode === ThemeMode.Dark;
+  const colors = isDark ? darkColors : lightColors;
 
   const toggleTheme = useCallback(() => {
-    setColorScheme(isDark ? ThemeMode.Light : ThemeMode.Dark);
-  }, [isDark, setColorScheme]);
+    // Cycle: Light → Dark → System → Light
+    const cycles: ThemeMode[] = [ThemeMode.Light, ThemeMode.Dark, ThemeMode.System];
+    const currentIdx = cycles.indexOf(themePreference);
+    const nextMode = cycles[(currentIdx + 1) % cycles.length];
+    // System = null in Redux (device follows)
+    dispatch(setThemeMode(nextMode === ThemeMode.System ? null : nextMode));
+  }, [dispatch, themePreference]);
 
-  const setTheme = useCallback((mode: ThemeMode.Light | ThemeMode.Dark) => {
-    setColorScheme(mode);
-  }, [setColorScheme]);
+  const setTheme = useCallback(
+    (nextMode: ThemeMode) => {
+      // System = null in Redux
+      dispatch(setThemeMode(nextMode === ThemeMode.System ? null : nextMode));
+    },
+    [dispatch]
+  );
+
+  const styledTheme = useMemo<TStyledTheme>(
+    () => ({
+      colors: colors as TColors,
+      isDark,
+      mode,
+      fonts,
+      spacing,
+      radius,
+      fontSize,
+      fontWeight,
+      shadows,
+      duration,
+    }),
+    [colors, isDark, mode]
+  );
 
   return (
-    <ThemeCtx.Provider
-      value={{
-        colors: colors as TColors,
-        isDark,
-        mode: (colorScheme ?? ThemeMode.Light) as ThemeMode.Light | ThemeMode.Dark,
-        toggleTheme,
-        setTheme,
-        scriptFont,
-        isRTL,
-      }}
-    >
-      {children}
-    </ThemeCtx.Provider>
+    <StyledThemeProvider theme={styledTheme}>
+      <ThemeCtx.Provider
+        value={{
+          colors: colors as TColors,
+          isDark,
+          mode,
+          themePreference,
+          toggleTheme,
+          setTheme,
+          scriptFont,
+          isRTL,
+        }}
+      >
+        {children}
+      </ThemeCtx.Provider>
+    </StyledThemeProvider>
   );
 }
 

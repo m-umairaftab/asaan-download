@@ -1,12 +1,8 @@
 /**
- * palette.js — CommonJS raw color values (single source of truth)
- *
- *   1. tailwind.config.js → require('./src/theme/palette.js')
- *   2. palette.ts         → import with TypeScript types
- *
+ * Raw color scales (single source of truth).
  */
 
-const green = {
+export const green = {
   green1: 'hsl(136, 100%, 99.2%)',
   green2: 'hsl(140,  84%, 96.8%)',
   green3: 'hsl(143,  79%, 93.2%)',
@@ -15,13 +11,13 @@ const green = {
   green6: 'hsl(148,  58%, 75.0%)',
   green7: 'hsl(149,  50%, 63.8%)',
   green8: 'hsl(150,  54%, 50.0%)',
-  green9: 'hsl(151,  55%, 41.5%)', // PRIMARY solid
-  green10: 'hsl(152,  57%, 37.0%)', // Hover
-  green11: 'hsl(153,  60%, 30.5%)', // Text on light bg
-  green12: 'hsl(155,  65%, 12.0%)', // High-contrast text
-};
+  green9: 'hsl(151,  55%, 41.5%)',
+  green10: 'hsl(152,  57%, 37.0%)',
+  green11: 'hsl(153,  60%, 30.5%)',
+  green12: 'hsl(155,  65%, 12.0%)',
+} as const;
 
-const greenDark = {
+export const greenDark = {
   green1: 'hsl(153,  30%,  7.5%)',
   green2: 'hsl(151,  40%,  9.5%)',
   green3: 'hsl(150,  48%, 12.0%)',
@@ -30,13 +26,13 @@ const greenDark = {
   green6: 'hsl(147,  60%, 20.5%)',
   green7: 'hsl(146,  65%, 25.0%)',
   green8: 'hsl(145,  70%, 32.0%)',
-  green9: 'hsl(151,  55%, 41.5%)', // Same solid
+  green9: 'hsl(151,  55%, 41.5%)',
   green10: 'hsl(152,  60%, 52.0%)',
   green11: 'hsl(153,  70%, 65.0%)',
   green12: 'hsl(140,  75%, 93.0%)',
-};
+} as const;
 
-const slate = {
+export const slate = {
   slate1: 'hsl(206, 30%, 98.8%)',
   slate2: 'hsl(210, 17%, 97.6%)',
   slate3: 'hsl(209, 13%, 95.3%)',
@@ -49,9 +45,9 @@ const slate = {
   slate10: 'hsl(206,  6%, 52.3%)',
   slate11: 'hsl(206,  6%, 43.5%)',
   slate12: 'hsl(206, 24%,  9.0%)',
-};
+} as const;
 
-const slateDark = {
+export const slateDark = {
   slate1: 'hsl(200,  7%,  8.8%)',
   slate2: 'hsl(195,  7%, 11.0%)',
   slate3: 'hsl(197,  7%, 13.6%)',
@@ -64,9 +60,9 @@ const slateDark = {
   slate10: 'hsl(206,  5%, 49.5%)',
   slate11: 'hsl(206,  6%, 63.0%)',
   slate12: 'hsl(210,  6%, 93.0%)',
-};
+} as const;
 
-const blackAlpha = {
+export const blackAlpha = {
   blackAlpha50: 'rgba(0,0,0,0.04)',
   blackAlpha100: 'rgba(0,0,0,0.06)',
   blackAlpha200: 'rgba(0,0,0,0.08)',
@@ -77,6 +73,4 @@ const blackAlpha = {
   blackAlpha700: 'rgba(0,0,0,0.64)',
   blackAlpha800: 'rgba(0,0,0,0.80)',
   blackAlpha900: 'rgba(0,0,0,0.92)',
-};
-
-module.exports = { green, greenDark, slate, slateDark, blackAlpha };
+} as const;
