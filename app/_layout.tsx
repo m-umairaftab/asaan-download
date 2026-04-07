@@ -26,6 +26,8 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/config/reactQuery';
 import { storage } from '@/utils/storage';
 import { ErrorBoundary } from '@/components/ui';
+import { useNetworkStatus } from '@/hooks/useNetworkStatus';
+import { useNotifications } from '@/hooks/useNotifications';
 
 // Keep native splash visible while JS + fonts are still loading.
 SplashScreen.preventAutoHideAsync();
@@ -61,6 +63,21 @@ function AppContent() {
   // AnimatedSplash itself calls SplashScreen.hideAsync() immediately on mount,
   // then runs its entrance animation, then calls onFinished → splashDone = true.
   const [splashDone, setSplashDone] = useState(false);
+
+  // Monitor network connectivity (shows toast on offline/online)
+  useNetworkStatus()
+
+  // Register for push notifications
+  useNotifications({
+    onToken: token => {
+      // TODO: send token.token to your backend when auth is ready
+      // e.g. dispatch(savePushToken(token.token))
+    },
+    onResponse: _response => {
+      // TODO: handle notification tap (deep link / navigate)
+      // e.g. router.push(response.notification.request.content.data.screen)
+    },
+  })
 
   // Load token from SecureStore into memory cache on startup
   useEffect(() => {

@@ -39,6 +39,15 @@
             "backgroundColor": "#151718"
           }
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/asaan_dealing.png",
+          "color": "#0077CC",
+          "defaultChannel": "default",
+          "sounds": []
+        }
       ]
     ],
     "experiments": {
