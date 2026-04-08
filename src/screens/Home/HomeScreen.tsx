@@ -5,7 +5,6 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Platform, StatusBar, Text, View, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ActionPill,
   ActionPillLabel,
@@ -36,7 +35,6 @@ export function HomeScreen() {
   const { currentLanguage, currentConfig, changeLanguage, languageOptions } = useLanguage();
   const { t } = useTranslation();
   const isUrdu = currentLanguage === 'ur';
-  const insets = useSafeAreaInsets();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
 
   const responsive = useMemo(() => {
@@ -92,7 +90,7 @@ export function HomeScreen() {
         translucent={Platform.OS === 'android'}
       />
 
-      <TopControls style={{ top: insets.top + 8, right: responsive.topControlsRight }}>
+      <TopControls style={{ top: 8, right: responsive.topControlsRight }}>
         <ActionPill
           onPress={() => setShowLangPicker(true)}
           style={{

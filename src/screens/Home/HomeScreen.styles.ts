@@ -1,8 +1,7 @@
 import { Image, Pressable, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Styled from 'styled-components/native';
 
-export const ScreenRoot = Styled(SafeAreaView)({
+export const ScreenRoot = Styled(View)({
   flex: 1,
 });
 

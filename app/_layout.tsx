@@ -5,7 +5,7 @@ import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { useNotifications } from '@/hooks/useNotifications';
 import i18n from '@/localization';
 import { persistor, selectLanguage, store, useAppSelector } from '@/store';
-import { ThemeProvider } from '@/theme';
+import { ThemeProvider, useTheme } from '@/theme';
 import { configureAuthErrorHandler } from '@/utils/authErrorHandler';
 import { storage } from '@/utils/storage';
 import {
@@ -26,7 +26,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
@@ -46,10 +46,46 @@ function I18nSync() {
   return null;
 }
 
-// ─── App Content ──────────────────────────────────────────────────────────────
-function AppContent() {
+function AppShell({
+  splashDone,
+  onSplashFinished,
+}: {
+  splashDone: boolean;
+  onSplashFinished: () => void;
+}) {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
+  return (
+    <>
+      <StatusBar style="auto" />
+
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
+        {/* Main app navigation */}
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="+not-found" />
+        </Stack>
+
+        {/* ── Animated splash overlay ──────────────────────────────────────────
+            Lives inside ThemeProvider → has access to correct dark/light colors.
+            Calls SplashScreen.hideAsync() instantly on mount so native splash
+            is replaced seamlessly by this themed overlay, then animates out. */}
+        {!splashDone && <AnimatedSplash onFinished={onSplashFinished} />}
+
+        {/* ── Toast notifications — must be last child so it renders on top ── */}
+        {/* Toast renders in an overlay layer, so safe-area inset must be applied explicitly. */}
+        <Toast
+          topOffset={Math.max(insets.top, 0) + 12}
+          bottomOffset={Math.max(insets.bottom, 12)}
+        />
+      </SafeAreaView>
+    </>
+  );
+}
+
+// ─── App Content ──────────────────────────────────────────────────────────────
+function AppContent() {
   const [fontsLoaded, fontError] = useFonts({
     Inter_100Thin,
     Inter_200ExtraLight,
@@ -107,22 +143,7 @@ function AppContent() {
   return (
     <ThemeProvider>
       <I18nSync />
-      <StatusBar style="auto" />
-
-      {/* Main app navigation */}
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-
-      {/* ── Animated splash overlay ──────────────────────────────────────────
-          Lives inside ThemeProvider → has access to correct dark/light colors.
-          Calls SplashScreen.hideAsync() instantly on mount so native splash
-          is replaced seamlessly by this themed overlay, then animates out. */}
-      {!splashDone && <AnimatedSplash onFinished={() => setSplashDone(true)} />}
-
-      {/* ── Toast notifications — must be last child so it renders on top ── */}
-      <Toast topOffset={insets.top + 12} bottomOffset={Math.max(insets.bottom, 12)} />
+      <AppShell splashDone={splashDone} onSplashFinished={() => setSplashDone(true)} />
     </ThemeProvider>
   );
 }
@@ -131,14 +152,16 @@ function AppContent() {
 export default function RootLayout() {
   return (
     <ErrorBoundary>
-      <Provider store={store}>
-        <QueryClientProvider client={queryClient}>
-          {/* PersistGate waits for AsyncStorage to rehydrate Redux state before rendering */}
-          <PersistGate loading={null} persistor={persistor}>
-            <AppContent />
-          </PersistGate>
-        </QueryClientProvider>
-      </Provider>
+      <SafeAreaProvider>
+        <Provider store={store}>
+          <QueryClientProvider client={queryClient}>
+            {/* PersistGate waits for AsyncStorage to rehydrate Redux state before rendering */}
+            <PersistGate loading={null} persistor={persistor}>
+              <AppContent />
+            </PersistGate>
+          </QueryClientProvider>
+        </Provider>
+      </SafeAreaProvider>
     </ErrorBoundary>
   );
 }
