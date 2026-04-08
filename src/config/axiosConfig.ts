@@ -1,12 +1,17 @@
-import Axios, { AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
-import { storage } from '@/utils/storage';
-import { BASE_URL } from './envConfig';
 import { handleAuthError } from '@/utils/authErrorHandler';
 import { logger } from '@/utils/logger';
+import { storage } from '@/utils/storage';
+import axiosCore, {
+  AxiosError,
+  AxiosInstance,
+  AxiosResponse,
+  InternalAxiosRequestConfig,
+} from 'axios';
+import { BASE_URL } from './envConfig';
 
 // ─── Axios Instance ───────────────────────────────────────────────────────────
 
-export const axios: AxiosInstance = Axios.create({
+export const axios: AxiosInstance = axiosCore.create({
   baseURL: BASE_URL,
   headers: {
     'ngrok-skip-browser-warning': 'true',
@@ -35,7 +40,7 @@ axios.interceptors.response.use(
   (response: AxiosResponse) => response.data,
   (error: AxiosError) => {
     // 401 → clear token + show session expired alert
-    if (handleAuthError(error as any)) {
+    if (handleAuthError(error)) {
       return Promise.reject(error);
     }
 

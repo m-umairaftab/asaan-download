@@ -1,13 +1,3 @@
-/**
- * localization/index.ts
- * i18next initialization — import this file once at app entry (app/_layout.tsx)
- *
- * Usage in components:
- *   import { useTranslation } from 'react-i18next';
- *   const { t } = useTranslation();
- *   <Text>{t('home.welcome')}</Text>
- */
-
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
@@ -32,5 +22,11 @@ i18n.use(initReactI18next).init({
   },
   compatibilityJSON: 'v4', // i18next v26+ requires v4 (v3 deprecated)
 });
+
+/**
+ * Lightweight shorthand for non-hook translation usage:
+ *   t('common.error')
+ */
+export const t = (key: string): string => i18n.t(key);
 
 export default i18n;

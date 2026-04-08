@@ -1,6 +1,7 @@
-import { storage } from './storage';
 import { errorToast } from '@/config/toast';
+import { t } from '@/localization';
 import { logger } from './logger';
+import { storage } from './storage';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -11,9 +12,30 @@ type JwtSocketError = {
   status?: number;
 };
 
-// ─── Guard flag (persists for the lifetime of the JS runtime) ─────────────────
+type AuthErrorHandlerHooks = {
+  onUnauthorized?: () => void | Promise<void>;
+};
+
+// ─── Guard flag ───────────────────────────────────────────────────────────────
 
 let isHandlingError = false;
+let releaseGuardTimeout: ReturnType<typeof setTimeout> | null = null;
+const AUTH_ERROR_GUARD_MS = 2500;
+let authErrorHooks: AuthErrorHandlerHooks = {};
+
+const releaseErrorGuardSoon = () => {
+  if (releaseGuardTimeout) clearTimeout(releaseGuardTimeout);
+
+  releaseGuardTimeout = setTimeout(() => {
+    isHandlingError = false;
+    releaseGuardTimeout = null;
+  }, AUTH_ERROR_GUARD_MS);
+};
+
+/** Optional app-level hook registration for unauthorized handling. */
+export const configureAuthErrorHandler = (hooks: AuthErrorHandlerHooks): void => {
+  authErrorHooks = hooks;
+};
 
 // ─── Token Expiration Handler ─────────────────────────────────────────────────
 
@@ -32,9 +54,9 @@ export const handleTokenExpiration = async (_error?: unknown): Promise<void> => 
     let message: string;
 
     if (!token) {
-      message = 'Your login session has ended. Please sign in again.';
+      message = t('auth.sessionEnded');
     } else {
-      message = 'Your session is invalid. Please sign in again.';
+      message = t('auth.sessionInvalid');
     }
 
     // Show toast (matches web errorToast)
@@ -43,23 +65,14 @@ export const handleTokenExpiration = async (_error?: unknown): Promise<void> => 
     // Clear stored token
     await storage.clearToken();
 
-    // Lazy-import store & logout action to avoid circular dependencies.
-    // Replace `logoutAction` with your actual logout action once auth slice is ready.
-    // Example:
-    //   const { store } = await import('@/store/store');
-    //   const { logout } = await import('@/store/auth/action');
-    //   store.dispatch(logout());
-    //
-    // And navigate to login:
-    //   const { router } = await import('expo-router');
-    //   router.replace('/login');
-
+    // Trigger optional app-level unauthorized side effects
+    await authErrorHooks.onUnauthorized?.();
   } catch (err) {
     logger.error('[AuthHandler] Logout failed:', err);
-    // Even if logout fails, token is already cleared above
+  } finally {
+    // Keep guard for a short period to avoid duplicate toasts during request bursts.
+    releaseErrorGuardSoon();
   }
-  // NOTE: isHandlingError intentionally stays `true` until app restarts,
-  // same behaviour as the web version.
 };
 
 // ─── Main Error Handler (used in axios interceptor) ───────────────────────────
@@ -72,7 +85,7 @@ export const handleAuthError = (error: JwtSocketError): boolean => {
   const status = error?.response?.status ?? error?.status;
 
   if (status === 401) {
-    handleTokenExpiration(error);
+    void handleTokenExpiration(error);
     return true;
   }
 
@@ -119,5 +132,9 @@ export const isAuthError = (error: JwtSocketError): boolean => {
  * Reset guard flag — useful in tests or after a successful silent refresh.
  */
 export const resetAuthErrorHandler = (): void => {
+  if (releaseGuardTimeout) {
+    clearTimeout(releaseGuardTimeout);
+    releaseGuardTimeout = null;
+  }
   isHandlingError = false;
 };

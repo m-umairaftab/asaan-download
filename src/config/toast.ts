@@ -1,9 +1,10 @@
-import Toast from 'react-native-toast-message'
-import { AxiosError } from 'axios'
+import { t } from '@/localization';
+import { AxiosError } from 'axios';
+import Toast from 'react-native-toast-message';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type ToastPosition = 'top' | 'bottom'
+type ToastPosition = 'top' | 'bottom';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -19,16 +20,16 @@ export const successToast = (
   position: ToastPosition = 'top',
   duration = 3000
 ): void => {
-  Toast.hide()
+  Toast.hide();
 
   Toast.show({
     type: 'success',
-    text1: 'Success',
+    text1: t('toast.successTitle'),
     text2: message,
     position,
     visibilityTime: duration,
-  })
-}
+  });
+};
 
 /**
  * Displays an error toast notification.
@@ -42,16 +43,16 @@ export const errorToast = (
   position: ToastPosition = 'top',
   duration = 4000
 ): void => {
-  Toast.hide()
+  Toast.hide();
 
   Toast.show({
     type: 'error',
-    text1: 'Error',
+    text1: t('toast.errorTitle'),
     text2: message,
     position,
     visibilityTime: duration,
-  })
-}
+  });
+};
 
 /**
  * Displays an informational toast notification.
@@ -65,16 +66,16 @@ export const infoToast = (
   position: ToastPosition = 'top',
   duration = 3000
 ): void => {
-  Toast.hide()
+  Toast.hide();
 
   Toast.show({
     type: 'info',
-    text1: 'Info',
+    text1: t('toast.infoTitle'),
     text2: message,
     position,
     visibilityTime: duration,
-  })
-}
+  });
+};
 
 // ─── Axios Error Extractor ────────────────────────────────────────────────────
 
@@ -83,12 +84,12 @@ export const infoToast = (
  */
 export const errorMessage = (error: unknown): string => {
   if (error instanceof AxiosError) {
-    const err = error.response?.data?.message
-    if (typeof err === 'string') return err
-    if (Array.isArray(err)) return err[0]
+    const err = error.response?.data?.message;
+    if (typeof err === 'string') return err;
+    if (Array.isArray(err)) return err[0];
   }
-  return error instanceof Error ? error.message : 'Something went wrong'
-}
+  return error instanceof Error ? error.message : t('common.error');
+};
 
 // ─── Axios Toast Wrapper ──────────────────────────────────────────────────────
 
@@ -97,5 +98,5 @@ export const errorMessage = (error: unknown): string => {
  * Use this directly in catch blocks or as a React Query / mutation onError handler.
  */
 export const onError = (error: unknown): void => {
-  errorToast(errorMessage(error))
-}
+  errorToast(errorMessage(error));
+};

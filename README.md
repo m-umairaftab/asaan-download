@@ -1,51 +1,53 @@
-# Welcome to your Expo app 👋
+# Asaan Dealing Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native mobile app built with Expo Router, Redux Toolkit, React Query, and i18n.
 
-## Get started
+## Requirements
+
+- Node.js 20+
+- pnpm 9+
+
+## Setup
 
 1. Install dependencies
 
    ```bash
-   npm install
+   pnpm install
    ```
 
-2. Start the app
+2. Configure environment variables (for local development use `.env.local`)
+
+   ```env
+   EXPO_PUBLIC_API_BASE_URL=http://localhost:3000/
+   EXPO_PUBLIC_SOCKET_URL=http://localhost:3000/asaan_dealing
+   ```
+
+3. Start the app
 
    ```bash
-   npx expo start
+   pnpm start
    ```
 
-In the output, you'll find options to open the app in a
+## Useful Scripts
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- `pnpm start` - Start Expo dev server
+- `pnpm android` - Run on Android
+- `pnpm ios` - Run on iOS simulator
+- `pnpm web` - Run web build
+- `pnpm type-check` - Run TypeScript checks
+- `pnpm lint` - Run ESLint
+- `pnpm format` - Run Prettier format
+- `pnpm reset-project` - Safe no-op helper (does not change project files)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Build (EAS)
 
-## Get a fresh project
+- `pnpm build:android:dev`
+- `pnpm build:ios:dev`
+- `pnpm build:android:preview`
+- `pnpm build:ios:preview`
+- `pnpm build:production`
 
-When you're ready, run:
+## Environment Notes
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-# asaan_dealing_mobile
+- In production builds, `EXPO_PUBLIC_API_BASE_URL` and `EXPO_PUBLIC_SOCKET_URL` are required.
+- In development, localhost defaults are used when env vars are missing.

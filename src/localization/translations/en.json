@@ -26,7 +26,9 @@
     "forgotPassword": "Forgot Password?",
     "dontHaveAccount": "Don't have an account?",
     "alreadyHaveAccount": "Already have an account?",
-    "createAccount": "Create Account"
+    "createAccount": "Create Account",
+    "sessionEnded": "Your login session has ended. Please sign in again.",
+    "sessionInvalid": "Your session is invalid. Please sign in again."
   },
   "home": {
     "welcomeTo": "Welcome to",
@@ -65,5 +67,24 @@
     "contactAgent": "Contact Agent",
     "addListing": "Add Listing",
     "myListings": "My Listings"
+  },
+  "toast": {
+    "successTitle": "Success",
+    "errorTitle": "Error",
+    "infoTitle": "Info"
+  },
+  "network": {
+    "offline": "No internet connection",
+    "backOnline": "Back online"
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred.",
+    "notFoundNavTitle": "Not Found",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The screen you're looking for doesn't exist.",
+    "goHome": "Go to Home"
+  },
+  "splash": {
+    "subtitle": "Your trusted marketplace"
   }
 }

@@ -13,13 +13,8 @@
 import { useTheme } from '@/theme';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useRef } from 'react';
-import {
-  Animated,
-  Dimensions,
-  Easing,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Animated, Dimensions, Easing, StyleSheet, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
@@ -30,56 +25,58 @@ interface AnimatedSplashProps {
 
 // ─── Particle config ──────────────────────────────────────────────────────────
 const PARTICLES = [
-  { size: 6,  top: 0.18, left: 0.12, delay: 0   },
-  { size: 4,  top: 0.28, left: 0.82, delay: 180 },
-  { size: 8,  top: 0.42, left: 0.06, delay: 90  },
-  { size: 5,  top: 0.60, left: 0.88, delay: 270 },
-  { size: 7,  top: 0.72, left: 0.15, delay: 150 },
-  { size: 4,  top: 0.15, left: 0.70, delay: 320 },
-  { size: 5,  top: 0.80, left: 0.72, delay: 60  },
-  { size: 3,  top: 0.50, left: 0.92, delay: 220 },
+  { size: 6, top: 0.18, left: 0.12, delay: 0 },
+  { size: 4, top: 0.28, left: 0.82, delay: 180 },
+  { size: 8, top: 0.42, left: 0.06, delay: 90 },
+  { size: 5, top: 0.6, left: 0.88, delay: 270 },
+  { size: 7, top: 0.72, left: 0.15, delay: 150 },
+  { size: 4, top: 0.15, left: 0.7, delay: 320 },
+  { size: 5, top: 0.8, left: 0.72, delay: 60 },
+  { size: 3, top: 0.5, left: 0.92, delay: 220 },
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
   const { colors, isDark } = useTheme();
+  const { t } = useTranslation();
+  const startLoopsTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ── Animation values ────────────────────────────────────────────────────────
   const containerOpacity = useRef(new Animated.Value(1)).current;
 
   // Background glows
-  const glow1Scale   = useRef(new Animated.Value(0.3)).current;
+  const glow1Scale = useRef(new Animated.Value(0.3)).current;
   const glow1Opacity = useRef(new Animated.Value(0)).current;
-  const glow2Scale   = useRef(new Animated.Value(0.5)).current;
+  const glow2Scale = useRef(new Animated.Value(0.5)).current;
   const glow2Opacity = useRef(new Animated.Value(0)).current;
-  const glow3Scale   = useRef(new Animated.Value(0.2)).current;
+  const glow3Scale = useRef(new Animated.Value(0.2)).current;
   const glow3Opacity = useRef(new Animated.Value(0)).current;
 
   // Shimmer ring (revolves around logo)
-  const ringRotate  = useRef(new Animated.Value(0)).current;
+  const ringRotate = useRef(new Animated.Value(0)).current;
   const ringOpacity = useRef(new Animated.Value(0)).current;
-  const ringScale   = useRef(new Animated.Value(0.6)).current;
+  const ringScale = useRef(new Animated.Value(0.6)).current;
 
   // Logo
-  const logoScale   = useRef(new Animated.Value(0.4)).current;
+  const logoScale = useRef(new Animated.Value(0.4)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
 
   // Logo pulse (subtle breathe after entrance)
-  const logoPulse   = useRef(new Animated.Value(1)).current;
+  const logoPulse = useRef(new Animated.Value(1)).current;
 
   // Card / text block
-  const cardOpacity    = useRef(new Animated.Value(0)).current;
+  const cardOpacity = useRef(new Animated.Value(0)).current;
   const cardTranslateY = useRef(new Animated.Value(24)).current;
 
   // Progress bar
-  const progressWidth  = useRef(new Animated.Value(0)).current;
+  const progressWidth = useRef(new Animated.Value(0)).current;
   const progressOpacity = useRef(new Animated.Value(0)).current;
 
   // Particles
   const particleAnims = useRef(
     PARTICLES.map(() => ({
-      opacity:     new Animated.Value(0),
-      translateY:  new Animated.Value(0),
+      opacity: new Animated.Value(0),
+      translateY: new Animated.Value(0),
     }))
   ).current;
 
@@ -258,12 +255,17 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
     });
 
     // Start looping animations after logo is visible
-    setTimeout(() => {
+    startLoopsTimeout.current = setTimeout(() => {
       pulseLoop.start();
       particleLoops.forEach(l => l.start());
     }, 1400);
 
     return () => {
+      if (startLoopsTimeout.current) {
+        clearTimeout(startLoopsTimeout.current);
+        startLoopsTimeout.current = null;
+      }
+
       ringLoop.stop();
       pulseLoop.stop();
       particleLoops.forEach(l => l.stop());
@@ -271,12 +273,12 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ringRotateDeg = ringRotate.interpolate({
-    inputRange:  [0, 1],
+    inputRange: [0, 1],
     outputRange: ['0deg', '360deg'],
   });
 
   const progressBarWidth = progressWidth.interpolate({
-    inputRange:  [0, 1],
+    inputRange: [0, 1],
     outputRange: ['0%', '100%'],
   });
 
@@ -333,11 +335,11 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
           style={[
             styles.particle,
             {
-              width:  p.size,
+              width: p.size,
               height: p.size,
               borderRadius: p.size / 2,
-              top:  height * p.top,
-              left: width  * p.left,
+              top: height * p.top,
+              left: width * p.left,
               backgroundColor: colors.primary,
               opacity: particleAnims[i].opacity,
               transform: [{ translateY: particleAnims[i].translateY }],
@@ -353,10 +355,7 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
           {
             borderColor: colors.primary,
             opacity: ringOpacity,
-            transform: [
-              { scale: ringScale },
-              { rotate: ringRotateDeg },
-            ],
+            transform: [{ scale: ringScale }, { rotate: ringRotateDeg }],
           },
         ]}
       />
@@ -367,26 +366,19 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
           {
             borderColor: colors.primaryBorder,
             opacity: ringOpacity,
-            transform: [
-              { scale: ringScale },
-              { rotate: ringRotateDeg },
-            ],
+            transform: [{ scale: ringScale }, { rotate: ringRotateDeg }],
           },
         ]}
       />
 
       {/* ── Logo ───────────────────────────────────────────────────────── */}
       <Animated.Image
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
         source={require('../../../../assets/images/asaan_dealing.png')}
         style={[
           styles.logo,
           {
             opacity: logoOpacity,
-            transform: [
-              { scale: logoScale },
-              { scale: logoPulse },
-            ],
+            transform: [{ scale: logoScale }, { scale: logoPulse }],
           },
         ]}
         resizeMode="contain"
@@ -403,23 +395,17 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
         ]}
       >
         {/* App name */}
-        <Animated.Text
-          style={[styles.appName, { color: colors.textPrimary }]}
-        >
-          Asaan Dealing
+        <Animated.Text style={[styles.appName, { color: colors.textPrimary }]}>
+          {t('common.appName')}
         </Animated.Text>
 
         {/* Subtitle */}
-        <Animated.Text
-          style={[styles.subtitle, { color: colors.textSecondary }]}
-        >
-          Your trusted marketplace
+        <Animated.Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+          {t('splash.subtitle')}
         </Animated.Text>
 
         {/* Accent line */}
-        <View
-          style={[styles.accentLine, { backgroundColor: colors.primary }]}
-        />
+        <View style={[styles.accentLine, { backgroundColor: colors.primary }]} />
       </Animated.View>
 
       {/* ── Animated progress bar ──────────────────────────────────────── */}
@@ -460,13 +446,13 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
 }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
-const LOGO_SIZE    = 140;
-const RING_SIZE    = 200;
-const RING_INNER   = 172;
-const GLOW1_SIZE   = width * 1.3;
-const GLOW2_SIZE   = width * 0.8;
-const GLOW3_SIZE   = width * 0.9;
-const PROGRESS_W   = width * 0.52;
+const LOGO_SIZE = 140;
+const RING_SIZE = 200;
+const RING_INNER = 172;
+const GLOW1_SIZE = width * 1.3;
+const GLOW2_SIZE = width * 0.8;
+const GLOW3_SIZE = width * 0.9;
+const PROGRESS_W = width * 0.52;
 
 const styles = StyleSheet.create({
   container: {
@@ -478,21 +464,21 @@ const styles = StyleSheet.create({
   // ── Background glows ──
   glow1: {
     position: 'absolute',
-    width:  GLOW1_SIZE,
+    width: GLOW1_SIZE,
     height: GLOW1_SIZE,
     borderRadius: GLOW1_SIZE / 2,
   },
   glow2: {
     position: 'absolute',
-    width:  GLOW2_SIZE,
+    width: GLOW2_SIZE,
     height: GLOW2_SIZE,
     borderRadius: GLOW2_SIZE / 2,
-    top:  height * 0.05,
+    top: height * 0.05,
     right: -width * 0.25,
   },
   glow3: {
     position: 'absolute',
-    width:  GLOW3_SIZE,
+    width: GLOW3_SIZE,
     height: GLOW3_SIZE,
     borderRadius: GLOW3_SIZE / 2,
     bottom: height * 0.0,
@@ -507,7 +493,7 @@ const styles = StyleSheet.create({
   // ── Shimmer rings ──
   shimmerRing: {
     position: 'absolute',
-    width:  RING_SIZE,
+    width: RING_SIZE,
     height: RING_SIZE,
     borderRadius: RING_SIZE / 2,
     borderWidth: 1.5,
@@ -515,7 +501,7 @@ const styles = StyleSheet.create({
   },
   shimmerRingInner: {
     position: 'absolute',
-    width:  RING_INNER,
+    width: RING_INNER,
     height: RING_INNER,
     borderRadius: RING_INNER / 2,
     borderWidth: 1,
@@ -524,7 +510,7 @@ const styles = StyleSheet.create({
 
   // ── Logo ──
   logo: {
-    width:  LOGO_SIZE,
+    width: LOGO_SIZE,
     height: LOGO_SIZE,
   },
 

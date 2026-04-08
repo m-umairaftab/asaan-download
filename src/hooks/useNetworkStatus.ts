@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
-import NetInfo, { NetInfoState } from '@react-native-community/netinfo'
-import { infoToast, errorToast } from '@/config/toast'
+import { errorToast, infoToast } from '@/config/toast';
+import NetInfo, { NetInfoState } from '@react-native-community/netinfo';
+import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // ─── useNetworkStatus ─────────────────────────────────────────────────────────
 /**
@@ -10,23 +11,32 @@ import { infoToast, errorToast } from '@/config/toast'
  * Mount once at the root layout — no return value needed.
  */
 export function useNetworkStatus(): void {
-  // Skip first event (initial state at mount — not a change)
-  const isFirstRun = useRef(true)
+  const { t } = useTranslation();
+
+  // Track previous computed internet state to avoid duplicate toasts.
+  const lastOnlineState = useRef<boolean | null>(null);
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state: NetInfoState) => {
-      if (isFirstRun.current) {
-        isFirstRun.current = false
-        return
+      // isInternetReachable may be null briefly, treat only explicit false as offline.
+      const isOnline = Boolean(state.isConnected) && state.isInternetReachable !== false;
+
+      if (lastOnlineState.current === null) {
+        lastOnlineState.current = isOnline;
+        return;
       }
 
-      if (!state.isConnected) {
-        errorToast('No internet connection', 'top', 5000)
+      if (lastOnlineState.current === isOnline) return;
+
+      lastOnlineState.current = isOnline;
+
+      if (!isOnline) {
+        errorToast(t('network.offline'), 'top', 5000);
       } else {
-        infoToast('Back online', 'top', 2500)
+        infoToast(t('network.backOnline'), 'top', 2500);
       }
-    })
+    });
 
-    return () => unsubscribe()
-  }, [])
+    return () => unsubscribe();
+  }, [t]);
 }

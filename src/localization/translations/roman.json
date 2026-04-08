@@ -26,7 +26,9 @@
     "forgotPassword": "Password bhool gaye?",
     "dontHaveAccount": "Account nahi hai?",
     "alreadyHaveAccount": "Pehle se account hai?",
-    "createAccount": "Account banayein"
+    "createAccount": "Account banayein",
+    "sessionEnded": "Aap ka login session khatam ho gaya hai. Dobara sign in karein.",
+    "sessionInvalid": "Aap ka session valid nahi hai. Dobara sign in karein."
   },
   "home": {
     "welcomeTo": "Khush Aamdeed",
@@ -65,5 +67,24 @@
     "contactAgent": "Agent se rabta",
     "addListing": "Ishtihaar shamil karein",
     "myListings": "Mere ishtihaaraat"
+  },
+  "toast": {
+    "successTitle": "Kamyabi",
+    "errorTitle": "Error",
+    "infoTitle": "Info"
+  },
+  "network": {
+    "offline": "Internet connection nahi hai",
+    "backOnline": "Aap wapas online hain"
+  },
+  "errors": {
+    "unexpected": "Unexpected error aa gaya.",
+    "notFoundNavTitle": "Not Found",
+    "notFoundTitle": "Page nahi mila",
+    "notFoundDescription": "Jo screen aap dhoond rahe hain wo mojood nahi hai.",
+    "goHome": "Home par jao"
+  },
+  "splash": {
+    "subtitle": "Aap ka bharosemand marketplace"
   }
 }

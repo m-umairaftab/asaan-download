@@ -26,7 +26,9 @@
     "forgotPassword": "پاس ورڈ بھول گئے؟",
     "dontHaveAccount": "اکاؤنٹ نہیں ہے؟",
     "alreadyHaveAccount": "پہلے سے اکاؤنٹ ہے؟",
-    "createAccount": "اکاؤنٹ بنائیں"
+    "createAccount": "اکاؤنٹ بنائیں",
+    "sessionEnded": "آپ کا لاگ اِن سیشن ختم ہو گیا ہے۔ دوبارہ سائن اِن کریں۔",
+    "sessionInvalid": "آپ کا سیشن درست نہیں ہے۔ دوبارہ سائن اِن کریں۔"
   },
   "home": {
     "welcomeTo": "خوش آمدید",
@@ -65,5 +67,24 @@
     "contactAgent": "ایجنٹ سے رابطہ",
     "addListing": "اشتہار شامل کریں",
     "myListings": "میرے اشتہارات"
+  },
+  "toast": {
+    "successTitle": "کامیابی",
+    "errorTitle": "خرابی",
+    "infoTitle": "معلومات"
+  },
+  "network": {
+    "offline": "انٹرنیٹ کنکشن دستیاب نہیں ہے",
+    "backOnline": "آپ دوبارہ آن لائن ہیں"
+  },
+  "errors": {
+    "unexpected": "ایک غیر متوقع خرابی پیش آئی۔",
+    "notFoundNavTitle": "نہیں ملا",
+    "notFoundTitle": "صفحہ نہیں ملا",
+    "notFoundDescription": "جس اسکرین کو آپ تلاش کر رہے ہیں وہ موجود نہیں ہے۔",
+    "goHome": "ہوم پر جائیں"
+  },
+  "splash": {
+    "subtitle": "آپ کا قابلِ اعتماد مارکیٹ پلیس"
   }
 }
