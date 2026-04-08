@@ -34,6 +34,11 @@ export function useNotifications(options: TUseNotificationsOptions = {}): void {
   const onReceiveRef  = useRef(onReceive)
   const onResponseRef = useRef(onResponse)
 
+  // ── Sync latest callbacks into refs on every render ───────────────────────
+  // Intentionally no dependency array: we always want the refs to hold the
+  // most recent callbacks without causing the listener useEffect (below) to
+  // re-run and re-attach/detach the notification subscriptions.
+  // This is the standard "ref sync" pattern recommended by the React team.
   useEffect(() => {
     onTokenRef.current    = onToken
     onReceiveRef.current  = onReceive

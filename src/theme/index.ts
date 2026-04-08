@@ -18,3 +18,4 @@ export type { TypographyType } from './typography';
 
 // ─── Theme Provider + hook ────────────────────────────────────────────────────
 export { ThemeMode, ThemeProvider, useTheme } from './ThemeProvider';
+export type { TStyledTheme } from './ThemeProvider';

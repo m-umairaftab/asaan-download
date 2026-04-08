@@ -7,23 +7,30 @@ import axiosCore, {
   AxiosResponse,
   InternalAxiosRequestConfig,
 } from 'axios';
-import { BASE_URL } from './envConfig';
+import { BASE_URL, IS_PRODUCTION } from './envConfig';
 
 // ─── Axios Instance ───────────────────────────────────────────────────────────
 
 export const axios: AxiosInstance = axiosCore.create({
   baseURL: BASE_URL,
+  timeout: 15_000,
   headers: {
-    'ngrok-skip-browser-warning': 'true',
+    // Skip ngrok browser warning page — development only, stripped in production
+    ...(!IS_PRODUCTION && { 'ngrok-skip-browser-warning': 'true' }),
   },
 });
 
 // ─── Request Interceptor ──────────────────────────────────────────────────────
 
-const authRequestInterceptor = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
+const authRequestInterceptor = (
+  config: InternalAxiosRequestConfig
+): InternalAxiosRequestConfig => {
   const token = storage.getToken();
 
   if (token) {
+    // Token is sent without "Bearer" prefix to match the web app convention.
+    // Update to `Bearer ${token}` here AND in the web axios if your backend
+    // migrates to standard Bearer auth.
     config.headers.set('Authorization', token);
   }
 
@@ -39,7 +46,7 @@ axios.interceptors.request.use(authRequestInterceptor);
 axios.interceptors.response.use(
   (response: AxiosResponse) => response.data,
   (error: AxiosError) => {
-    // 401 → clear token + show session expired alert
+    // 401 → clear token + show session expired toast
     if (handleAuthError(error)) {
       return Promise.reject(error);
     }

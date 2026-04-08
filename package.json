@@ -23,7 +23,7 @@
     "build:android:preview": "eas build --platform android --profile preview",
     "build:ios:preview": "eas build --platform ios --profile preview",
     "build:production": "eas build --platform all --profile production",
-    "test": "pnpm type-check",
+    "test": "pnpm type-check && pnpm format:check",
     "lint": "expo lint",
     "lint:fix": "expo lint --fix",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json}\"",

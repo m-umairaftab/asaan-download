@@ -29,6 +29,7 @@ import {
   shadows,
   spacing,
 } from './theme';
+import { Typography } from './typography';
 
 // ─── Enum ─────────────────────────────────────────────────────────────────────
 export enum ThemeMode {
@@ -65,6 +66,8 @@ type TStyledTheme = {
   fontWeight: typeof fontWeight;
   shadows: typeof shadows;
   duration: typeof duration;
+  /** Semantic typography presets — e.g. theme.typography.h1, theme.typography.body2 */
+  typography: typeof Typography;
 };
 
 export type { TStyledTheme };
@@ -122,6 +125,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       fontWeight,
       shadows,
       duration,
+      // Static token — no deps needed, object reference is stable
+      typography: Typography,
     }),
     [colors, isDark, mode]
   );

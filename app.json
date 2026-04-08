@@ -7,6 +7,12 @@
     "icon": "./assets/images/asaan_dealing.png",
     "scheme": "asaandealing",
     "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/YOUR_EAS_PROJECT_ID"
+    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.tacticminds.asaandealing"

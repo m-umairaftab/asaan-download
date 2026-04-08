@@ -1,4 +1,4 @@
-const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+export const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 const API_BASE_URL_FROM_ENV = process.env.EXPO_PUBLIC_API_BASE_URL;
 const SOCKET_URL_FROM_ENV = process.env.EXPO_PUBLIC_SOCKET_URL;
 

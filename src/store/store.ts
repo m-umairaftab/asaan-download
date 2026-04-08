@@ -11,13 +11,17 @@ import { globalReducer } from './global/reducer'
 const globalPersistConfig = {
   key: 'global',
   storage: fileSystemStorage,
+  // Explicit whitelist: only persist what we need.
+  // Any future sensitive state added to GlobalState will NOT be persisted by default.
+  whitelist: ['language', 'themeMode'] as (keyof import('./global/type').GlobalState)[],
 }
 
 // ─── Root Reducer ─────────────────────────────────────────────────────────────
 
 const persistedReducer = combineReducers({
   global: persistReducer(globalPersistConfig, globalReducer),
-  // servicesCategories: persistReducer(servicesCategoriesPersistConfig, servicesCategoriesReducer),
+  // Add new feature reducers here as the app grows:
+  // e.g. auth: authReducer, properties: propertiesReducer
 })
 
 // ─── Store ────────────────────────────────────────────────────────────────────
