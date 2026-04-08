@@ -67,4 +67,4 @@ export const REGEX = {
 
   /** Strips parenthetical content e.g. " (Azad Kashmir)" from location strings */
   LOCATION_PARENTHETICAL: /\s*\([^)]*\)/g,
-}
+};

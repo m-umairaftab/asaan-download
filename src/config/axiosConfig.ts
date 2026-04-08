@@ -22,9 +22,7 @@ export const axios: AxiosInstance = axiosCore.create({
 
 // ─── Request Interceptor ──────────────────────────────────────────────────────
 
-const authRequestInterceptor = (
-  config: InternalAxiosRequestConfig
-): InternalAxiosRequestConfig => {
+const authRequestInterceptor = (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
   const token = storage.getToken();
 
   if (token) {

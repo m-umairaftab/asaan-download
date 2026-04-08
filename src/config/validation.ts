@@ -1,9 +1,9 @@
-import * as yup from 'yup'
-import { REGEX } from '@/constants'
+import * as yup from 'yup';
+import { REGEX } from '@/constants';
 
 // ─── Re-export yup for convenience ───────────────────────────────────────────
-export { yup }
-export type { InferType } from 'yup'
+export { yup };
+export type { InferType } from 'yup';
 
 // ─── Common Field Schemas ─────────────────────────────────────────────────────
 // Reusable yup building blocks — compose these into your feature-specific
@@ -16,8 +16,7 @@ export type { InferType } from 'yup'
 
 export const yupRules = {
   /** Required, trimmed, non-empty string */
-  requiredString: (label = 'This field') =>
-    yup.string().trim().required(`${label} is required`),
+  requiredString: (label = 'This field') => yup.string().trim().required(`${label} is required`),
 
   /** Optional string — allows empty / undefined */
   optionalString: () => yup.string().trim().optional(),
@@ -73,4 +72,4 @@ export const yupRules = {
   /** Required checkbox / boolean */
   requiredBoolean: (label = 'This') =>
     yup.boolean().oneOf([true], `${label} must be accepted`).required(),
-}
+};

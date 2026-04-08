@@ -1,5 +1,5 @@
-import { QueryClient } from '@tanstack/react-query'
-import { onError } from './toast'
+import { QueryClient } from '@tanstack/react-query';
+import { onError } from './toast';
 
 // ─── Query Client ─────────────────────────────────────────────────────────────
 
@@ -25,7 +25,7 @@ export const createQueryClient = (): QueryClient =>
         onError,
       },
     },
-  })
+  });
 
 // ─── Singleton Instance ───────────────────────────────────────────────────────
 
@@ -33,4 +33,4 @@ export const createQueryClient = (): QueryClient =>
  * App-wide singleton QueryClient.
  * Use `createQueryClient()` if you need a fresh client (e.g. after logout).
  */
-export const queryClient = createQueryClient()
+export const queryClient = createQueryClient();
