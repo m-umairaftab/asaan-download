@@ -66,14 +66,21 @@ These rules are always-on for this repository. Follow them for every change unle
 ## 6. Theme and Token Rules (React Native)
 
 - Always consume theme via `useTheme()`.
-- Use tokens from `src/theme/theme.ts` before hardcoded values:
-  - spacing: `theme.spacing.*`
-  - radius: `theme.radius.*`
-  - font sizes/weights/families: `theme.fontSize.*`, `theme.fontWeight.*`, `theme.fonts.*`
-  - shadows/durations: `theme.shadows.*`, `theme.duration.*`
+- Use specific theme scale tokens (`.sm`, `.md`, `.lg`) instead of hardcoded numbers:
+  - spacing: `theme.spacing.sm`, `theme.spacing.md`, etc.
+  - radius: `theme.radius.md`, `theme.radius.lg`, `theme.radius.pill`, etc.
+  - font sizes: `theme.fontSize.md`, `theme.fontSize.lg`, etc.
+  - font weights: `theme.fontWeight.bold`, `theme.fontWeight.semibold`, etc.
 - Always use semantic colors from theme (`colors.textPrimary`, `colors.primary`, `colors.border`, etc.).
 - Do not hardcode hex colors if equivalent theme color exists.
 - If a token does not exist and value is reused in 3+ places, add a token in `src/theme/`.
+
+## 6.5 Responsiveness & Layouts (Flexbox First)
+
+- **Layouts MUST prioritize Flexbox:** Use `flex: 1`, `flex-direction`, `justify-content` for natural scaling.
+- **Avoid Fixed Dimensions:** Avoid strict `width: 300px` or `height: 500px` unless strictly for avatars/icons. Use percentages or flex.
+- **Dynamic Scaling:** If dynamic dimensions are strictly needed, calculate them using `useWindowDimensions()` rather than assuming fixed sizes.
+- **Proportional Scaling Functions:** For components needing exact relative proportions across all iPhones/iPads, use scaling utilities (e.g. `horizontalScale`, `verticalScale`, `moderateScale`) instead of static pixels.
 
 ## 7. Typography and Language Rules
 
@@ -120,6 +127,7 @@ These rules are always-on for this repository. Follow them for every change unle
 - Keep interceptors centralized; do not duplicate auth-header logic in multiple services.
 - Surface API errors through shared toast/error helpers (`src/config/toast.ts`).
 - Never swallow errors silently.
+- Ensure React Query handles offline states gracefully (e.g., using `onlineManager`). Show 'Offline' UI indicators (toasts/banners) rather than throwing generic API timeout errors when the device loses connection.
 
 ## 11. Forms and Validation
 
@@ -143,6 +151,7 @@ These rules are always-on for this repository. Follow them for every change unle
 - Minimum practical touch target should be around 44x44.
 - Do not rely on color alone to communicate state.
 - Ensure contrast remains readable in both light and dark themes.
+- Design layouts that gracefully handle OS-level font scaling. Use `numberOfLines` for dynamic text and avoid hardcoded heights for text containers.
 
 ## 14. Reliability and Performance Practices
 
@@ -151,6 +160,8 @@ These rules are always-on for this repository. Follow them for every change unle
 - Clean up subscriptions/listeners/timers in `useEffect` cleanup.
 - Prefer `expo-image` for remote image-heavy surfaces; `Image` is acceptable for local bundled assets.
 - Avoid unnecessary re-renders from unstable object/array props.
+- For complex or scroll-driven animations, always prefer `react-native-reanimated` instead of `Animated` API to ensure 60/120fps UI thread performance.
+- Delay heavy synchronous operations (large dispatches, heavy parsing) until navigation animations finish using `InteractionManager.runAfterInteractions()`.
 
 ## 15. Error Handling and Logging
 
@@ -158,6 +169,8 @@ These rules are always-on for this repository. Follow them for every change unle
 - Use shared `onError`, `errorToast`, `successToast` helpers for consistent UX.
 - Use `logger` utility instead of ad-hoc console statements.
 - Never ignore rejected promises intentionally.
+- Never log sensitive user data (PII, tokens, passwords) to 3rd party crash trackers (like Sentry/Crashlytics) or standard logs. Ensure sensitive data is redacted.
+- Ensure `ErrorBoundary` is used to catch unexpected rendering exceptions to prevent complete app crashes and show a fallback UI.
 
 ## 16. Code Review Hygiene
 
@@ -205,20 +218,21 @@ Keep commit subjects short, lowercase, and present tense.
   - feature-local types can stay colocated
   - cross-feature types move to shared type modules
 - Prefer discriminated unions for variant state instead of multiple loose booleans.
-- Keep object/function names descriptive; avoid cryptic abbreviations.
-- If a generic is needed, use meaningful names (`TResponse`, `TParams`) and constraints.
-
+- Variable/Function Naming: Use clear, descriptive names. NEVER use cryptic abbreviations (e.g., `cnt` -> `count`, `idx` -> `index`).
+- Use boolean prefixes: `is`, `has`, `can`, `should`.
+- Use handler prefixes: `handle` for internal functions, `on` for prop callbacks.
+- Prefix custom types with `T` (e.g., `TUser`), interfaces with `I`.
+- Control Flow: Avoid nested `if` statements. Use multiple early returns to keep the happy path un-nested.
 ## 20. PR Review Rules
 
-- For review requests, prioritize findings first (bugs, regressions, risks), then summary.
+- Review artifacts (`pr_XXXX_review.md` and summaries) MUST be written in **Roman Urdu** for quick reading.
+- GitHub inline comments MUST be written in professional English.
+- STRICT EXACT LINE MATCHING: Comments MUST be placed on the exact line the problematic code is defined, not referenced.
 - Order findings by severity: critical -> high -> medium -> low.
-- Every finding must include exact file location and concise reasoning.
 - Focus on behavior, safety, performance, and maintainability; avoid style-only noise unless impactful.
 - Check shared-file changes for consumer impact and mention affected usage sites.
-- Confirm test/type/lint coverage relevant to the changed scope.
-- If no findings are discovered, explicitly state that and mention residual risks/testing gaps.
 - Keep review feedback actionable with a concrete fix direction.
-
+- Do NOT use internal category tags (`[BUG]`, `[PERF]`) directly inside GitHub comments.
 ### Review checklist baseline
 
 - Correctness and edge cases (null/undefined, async races, stale closures)

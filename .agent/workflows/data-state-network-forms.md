@@ -38,6 +38,7 @@ description: Lists, state, API, forms, Expo config, and error handling rules for
 - Do not duplicate auth-header logic in services.
 - Surface API errors through shared helpers in `src/config/toast.ts`.
 - Never swallow errors silently.
+- Handle offline states gracefully with React Query (e.g., using `onlineManager`). Avoid generic API timeouts; show 'Offline' toasts/banners when connection is lost.
 
 ## 4. Forms and validation
 
@@ -63,3 +64,6 @@ description: Lists, state, API, forms, Expo config, and error handling rules for
 - Use shared `onError`, `errorToast`, `successToast` helpers.
 - Use `logger` instead of ad-hoc console logs.
 - Do not ignore rejected promises.
+- Delay heavy synchronous operations until screen transitions finish using `InteractionManager.runAfterInteractions()`.
+- Never log sensitive user data (PII, tokens, passwords) to 3rd party crash trackers (like Sentry/Crashlytics). Ensure logs are redacted.
+- Ensure `ErrorBoundary` is used to catch tree-level rendering exceptions and show fallback UI instead of crashing the app.
