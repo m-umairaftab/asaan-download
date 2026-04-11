@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react';
-import * as Notifications from 'expo-notifications';
-import { registerForPushNotifications, type TPushToken } from '@/config/notifications';
-import { logger } from '@/utils/logger';
+// import * as Notifications from 'expo-notifications';
+// import { registerForPushNotifications, type TPushToken } from '@/config/notifications';
+// import { logger } from '@/utils/logger';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type TUseNotificationsOptions = {
   /** Called once with the push token after permissions granted */
-  onToken?: (token: TPushToken) => void;
+  onToken?: (token: any) => void;
   /** Called when a notification is received while app is open */
-  onReceive?: (notification: Notifications.Notification) => void;
+  onReceive?: (notification: any) => void;
   /** Called when user taps a notification */
-  onResponse?: (response: Notifications.NotificationResponse) => void;
+  onResponse?: (response: any) => void;
 };
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
@@ -46,6 +46,8 @@ export function useNotifications(options: TUseNotificationsOptions = {}): void {
   });
 
   useEffect(() => {
+    // Notifications disabled for Expo Go compatibility
+    /*
     // Register for push and fire onToken callback
     registerForPushNotifications().then(token => {
       if (token) onTokenRef.current?.(token);
@@ -67,5 +69,6 @@ export function useNotifications(options: TUseNotificationsOptions = {}): void {
       receiveSub.remove();
       responseSub.remove();
     };
+    */
   }, []);
 }

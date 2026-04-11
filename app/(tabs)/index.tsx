@@ -1,3 +1,3 @@
-import { HomeScreen } from '@/screens/Home';
+import { DownloaderScreen } from '@/screens';
 
-export default HomeScreen;
+export default DownloaderScreen;
