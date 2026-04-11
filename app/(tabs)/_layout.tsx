@@ -9,22 +9,22 @@
 import { fonts, useTheme } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { Platform, View } from 'react-native';
+import { Platform } from 'react-native';
 
 // ─── Active indicator dot under the active tab icon ───────────────────────────
-function ActiveDot({ color }: { color: string }) {
-  return (
-    <View
-      style={{
-        width: 4,
-        height: 4,
-        borderRadius: 999,
-        backgroundColor: color,
-        marginTop: 3,
-      }}
-    />
-  );
-}
+// function ActiveDot({ color }: { color: string }) {
+//   return (
+//     <View
+//       style={{
+//         width: 4,
+//         height: 4,
+//         borderRadius: 999,
+//         backgroundColor: color,
+//         marginTop: 3,
+//       }}
+//     />
+//   );
+// }
 
 export default function TabLayout() {
   const { colors, isDark } = useTheme();

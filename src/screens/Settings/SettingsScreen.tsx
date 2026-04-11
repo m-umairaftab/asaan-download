@@ -17,7 +17,6 @@ import {
   Section,
   SectionCard,
   SectionLabel,
-  SettingRowDivider,
   ThemeOption,
   ThemeOptionLabel,
   ThemePickerRow,
