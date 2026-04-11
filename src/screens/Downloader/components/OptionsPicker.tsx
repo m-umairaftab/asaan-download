@@ -1,7 +1,13 @@
 import { useTheme } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { OptionChip, OptionChipText, OptionsCard, OptionsGrid, OptionsTitle } from '../DownloaderScreen.styles';
+import {
+  OptionChip,
+  OptionChipText,
+  OptionsCard,
+  OptionsGrid,
+  OptionsTitle,
+} from '../DownloaderScreen.styles';
 
 interface Option {
   label: string;
@@ -22,7 +28,7 @@ export function OptionsPicker({ title, options, selectedValue, onSelect }: Optio
     <OptionsCard style={{ backgroundColor: colors.surface, borderColor: colors.border }}>
       <OptionsTitle style={{ color: colors.textMuted }}>{title}</OptionsTitle>
       <OptionsGrid>
-        {options.map((opt) => {
+        {options.map(opt => {
           const isSelected = opt.value === selectedValue;
           return (
             <OptionChip
@@ -34,7 +40,9 @@ export function OptionsPicker({ title, options, selectedValue, onSelect }: Optio
               }}
             >
               {isSelected && <Ionicons name="checkmark-circle" size={13} color={colors.primary} />}
-              <OptionChipText style={{ color: isSelected ? colors.primaryText : colors.textSecondary }}>
+              <OptionChipText
+                style={{ color: isSelected ? colors.primaryText : colors.textSecondary }}
+              >
                 {opt.label}
               </OptionChipText>
             </OptionChip>

@@ -93,15 +93,10 @@ export default function TabLayout() {
         options={{
           title: 'Settings',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'settings' : 'settings-outline'}
-              color={color}
-              size={22}
-            />
+            <Ionicons name={focused ? 'settings' : 'settings-outline'} color={color} size={22} />
           ),
         }}
       />
     </Tabs>
   );
 }
-

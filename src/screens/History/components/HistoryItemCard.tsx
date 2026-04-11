@@ -2,7 +2,19 @@ import { useTheme } from '@/theme';
 import { DownloadItem, FileType } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { ActionBtn, ItemActions, ItemCard, ItemContent, ItemMeta, ItemThumbnail, ItemTitle, MetaBadge, MetaBadgeText, MetaDot, MetaText } from '../HistoryScreen.styles';
+import {
+  ActionBtn,
+  ItemActions,
+  ItemCard,
+  ItemContent,
+  ItemMeta,
+  ItemThumbnail,
+  ItemTitle,
+  MetaBadge,
+  MetaBadgeText,
+  MetaDot,
+  MetaText,
+} from '../HistoryScreen.styles';
 
 const TYPE_CONFIG: Record<FileType, { icon: string; colorKey: string }> = {
   video: { icon: 'videocam', colorKey: 'primary' },

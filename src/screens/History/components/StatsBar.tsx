@@ -1,6 +1,12 @@
 import { fonts, useTheme } from '@/theme';
 import React from 'react';
-import { StatDivider, StatItem, StatLabel, StatsBar as StyledStatsBar, StatValue } from '../HistoryScreen.styles';
+import {
+  StatDivider,
+  StatItem,
+  StatLabel,
+  StatsBar as StyledStatsBar,
+  StatValue,
+} from '../HistoryScreen.styles';
 
 interface StatsBarProps {
   total: number;

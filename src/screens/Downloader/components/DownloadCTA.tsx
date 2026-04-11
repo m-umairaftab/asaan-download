@@ -46,7 +46,11 @@ export function DownloadCTA({ label, isUrlValid, downloading, onDownload }: Down
           elevation: isUrlValid ? 8 : 0,
         }}
       >
-        <Ionicons name={downloading ? 'hourglass-outline' : 'cloud-download'} size={20} color="#fff" />
+        <Ionicons
+          name={downloading ? 'hourglass-outline' : 'cloud-download'}
+          size={20}
+          color="#fff"
+        />
         <DownloadButtonText style={{ color: '#fff' }}>
           {downloading ? 'Downloading…' : `Download ${label}`}
         </DownloadButtonText>

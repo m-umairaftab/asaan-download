@@ -26,7 +26,7 @@ import {
   TipIconWrap,
   TipText,
   TipTitle,
-  TipsCard
+  TipsCard,
 } from './DownloaderScreen.styles';
 
 import { DownloadCTA } from './components/DownloadCTA';
@@ -56,10 +56,10 @@ export function DownloaderScreen() {
   const handleDownload = async () => {
     if (!url.trim()) return;
     Keyboard.dismiss();
-    
+
     try {
       setDownloading(true);
-      
+
       // 1. Ask backend to fetch from YouTube
       const result = await downloadService.startDownload({
         url,
@@ -71,10 +71,10 @@ export function DownloaderScreen() {
       if (result?.files && result.files.length > 0) {
         // 2. We have a download URL from the backend
         const fileData = result.files[0];
-        
+
         // 3. Download to phone storage
         const saved = await downloadAndSaveFile(fileData.downloadUrl, fileData.fileName);
-        
+
         if (saved) {
           Toast.show({
             type: 'success',
@@ -120,29 +120,34 @@ export function DownloaderScreen() {
           <HeaderRow>
             <View>
               <HeaderTitle style={{ color: colors.textPrimary }}>Asaan Download</HeaderTitle>
-              <HeaderSubtitle style={{ color: colors.textMuted }}>Paste a URL and choose your format</HeaderSubtitle>
+              <HeaderSubtitle style={{ color: colors.textMuted }}>
+                Paste a URL and choose your format
+              </HeaderSubtitle>
             </View>
 
-            <View style={{
-              backgroundColor: colors.primaryBgSubtle,
-              borderWidth: 1,
-              borderColor: colors.primaryBorder,
-              borderRadius: 12,
-              paddingHorizontal: 12,
-              paddingVertical: 6,
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 6,
-            }}>
+            <View
+              style={{
+                backgroundColor: colors.primaryBgSubtle,
+                borderWidth: 1,
+                borderColor: colors.primaryBorder,
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                paddingVertical: 6,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
               <Ionicons name="flash" size={13} color={colors.primary} />
-              <Text style={{ fontSize: 11, color: colors.primaryText, letterSpacing: 0.4 }}>1000+ Sites</Text>
+              <Text style={{ fontSize: 11, color: colors.primaryText, letterSpacing: 0.4 }}>
+                1000+ Sites
+              </Text>
             </View>
           </HeaderRow>
         </Header>
 
         <ScrollContainer keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <ScrollContent>
-            
             {/* ── URL Input ────────────────────────────────────────────────── */}
             <URLInputCard url={url} setUrl={setUrl} onSubmit={handleDownload} />
 
@@ -167,13 +172,24 @@ export function DownloaderScreen() {
 
             {/* ── Simulated Progress (shown while downloading) ──────────── */}
             {downloading && (
-              <StatusCard style={{ backgroundColor: colors.primaryBgSubtle, borderColor: colors.primaryBorder }}>
+              <StatusCard
+                style={{
+                  backgroundColor: colors.primaryBgSubtle,
+                  borderColor: colors.primaryBorder,
+                }}
+              >
                 <StatusRow>
-                  <StatusLabel style={{ color: colors.textPrimary }}>Preparing download…</StatusLabel>
-                  <StatusValue style={{ color: colors.primary }}>{Math.round(progress * 100)}%</StatusValue>
+                  <StatusLabel style={{ color: colors.textPrimary }}>
+                    Preparing download…
+                  </StatusLabel>
+                  <StatusValue style={{ color: colors.primary }}>
+                    {Math.round(progress * 100)}%
+                  </StatusValue>
                 </StatusRow>
                 <ProgressTrack style={{ backgroundColor: colors.primaryBg }}>
-                  <ProgressFill style={{ width: `${progress * 100}%` as any, backgroundColor: colors.primary }} />
+                  <ProgressFill
+                    style={{ width: `${progress * 100}%` as any, backgroundColor: colors.primary }}
+                  />
                 </ProgressTrack>
               </StatusCard>
             )}
@@ -195,12 +211,9 @@ export function DownloaderScreen() {
                 <TipTitle style={{ color: colors.textPrimary }}>
                   {MODE_CONFIG[mode].label} Download
                 </TipTitle>
-                <TipText style={{ color: colors.textSecondary }}>
-                  {MODE_CONFIG[mode].desc}
-                </TipText>
+                <TipText style={{ color: colors.textSecondary }}>{MODE_CONFIG[mode].desc}</TipText>
               </TipContent>
             </TipsCard>
-
           </ScrollContent>
         </ScrollContainer>
       </ScreenRoot>

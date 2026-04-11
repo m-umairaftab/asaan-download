@@ -3,7 +3,13 @@ import { DownloadItem } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { ScrollView } from 'react-native';
-import { EmptyIcon, EmptySubtitle, EmptyTitle, EmptyWrap, ListContent } from '../HistoryScreen.styles';
+import {
+  EmptyIcon,
+  EmptySubtitle,
+  EmptyTitle,
+  EmptyWrap,
+  ListContent,
+} from '../HistoryScreen.styles';
 import { HistoryItemCard } from './HistoryItemCard';
 
 interface HistoryListProps {
@@ -29,7 +35,7 @@ export function HistoryList({ data }: HistoryListProps) {
             </EmptySubtitle>
           </EmptyWrap>
         ) : (
-          data.map((item) => <HistoryItemCard key={item.id} item={item} />)
+          data.map(item => <HistoryItemCard key={item.id} item={item} />)
         )}
       </ListContent>
     </ScrollView>

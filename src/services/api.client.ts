@@ -14,13 +14,14 @@ export const apiClient = axios.create({
 });
 
 apiClient.interceptors.response.use(
-  (response) => {
+  response => {
     // Optionally transform response or unwrap standard structures
     return response;
   },
-  (error) => {
+  error => {
     // Centralized error handling/logging
-    const message = error.response?.data?.message || error.message || 'An unexpected error occurred';
+    const message =
+      error.response?.data?.message || error.message || 'An unexpected error occurred';
     console.error(`[API Error]`, message);
     return Promise.reject(new Error(message));
   }

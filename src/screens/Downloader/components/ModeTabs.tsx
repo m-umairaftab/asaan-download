@@ -14,7 +14,9 @@ export function ModeTabs({ mode, onModeChange }: ModeTabsProps) {
   const { colors } = useTheme();
 
   return (
-    <SegmentedWrapper style={{ backgroundColor: colors.backgroundSubtle, borderColor: colors.border }}>
+    <SegmentedWrapper
+      style={{ backgroundColor: colors.backgroundSubtle, borderColor: colors.border }}
+    >
       {(Object.keys(MODE_CONFIG) as DownloadMode[]).map(m => {
         const isActive = m === mode;
         return (

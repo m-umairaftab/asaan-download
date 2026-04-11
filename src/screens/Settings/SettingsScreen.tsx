@@ -28,7 +28,6 @@ import {
 export function SettingsScreen() {
   const { colors, isDark, themePreference, setTheme } = useTheme();
 
-
   // Local toggles (UI only — will persist via redux/storage later)
   const [notifications, setNotifications] = useState(true);
   const [autoDownload, setAutoDownload] = useState(false);
@@ -45,8 +44,12 @@ export function SettingsScreen() {
       <View style={{ height: 4, backgroundColor: colors.primary, opacity: 0.9 }} />
 
       <Header>
-        <HeaderTitle style={{ fontFamily: fonts.bold, color: colors.textPrimary }}>Settings</HeaderTitle>
-        <HeaderSubtitle style={{ color: colors.textMuted }}>Customize your experience</HeaderSubtitle>
+        <HeaderTitle style={{ fontFamily: fonts.bold, color: colors.textPrimary }}>
+          Settings
+        </HeaderTitle>
+        <HeaderSubtitle style={{ color: colors.textMuted }}>
+          Customize your experience
+        </HeaderSubtitle>
       </Header>
 
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -55,7 +58,15 @@ export function SettingsScreen() {
           <SectionLabel style={{ color: colors.textMuted }}>Appearance</SectionLabel>
           <SectionCard style={{ backgroundColor: colors.surface, borderColor: colors.border }}>
             <View style={{ padding: 12, paddingBottom: 8 }}>
-              <Text style={{ fontFamily: fonts.medium, fontSize: 14, color: colors.textPrimary, marginBottom: 10, paddingHorizontal: 4 }}>
+              <Text
+                style={{
+                  fontFamily: fonts.medium,
+                  fontSize: 14,
+                  color: colors.textPrimary,
+                  marginBottom: 10,
+                  paddingHorizontal: 4,
+                }}
+              >
                 Theme
               </Text>
               <ThemePickerRow style={{ backgroundColor: colors.backgroundSubtle }}>
@@ -74,15 +85,19 @@ export function SettingsScreen() {
                         elevation: isActive ? 4 : 0,
                       }}
                     >
-                      <Ionicons name={opt.icon as any} size={14} color={isActive ? '#fff' : colors.textMuted} />
-                      <ThemeOptionLabel style={{ color: isActive ? '#fff' : colors.textMuted }}>{opt.label}</ThemeOptionLabel>
+                      <Ionicons
+                        name={opt.icon as any}
+                        size={14}
+                        color={isActive ? '#fff' : colors.textMuted}
+                      />
+                      <ThemeOptionLabel style={{ color: isActive ? '#fff' : colors.textMuted }}>
+                        {opt.label}
+                      </ThemeOptionLabel>
                     </ThemeOption>
                   );
                 })}
               </ThemePickerRow>
             </View>
-
-
           </SectionCard>
         </Section>
 
@@ -137,7 +152,9 @@ export function SettingsScreen() {
               showArrow={false}
               divider={false}
               dividerColor={colors.border}
-              rightElement={<Toggle value={autoDownload} onToggle={() => setAutoDownload(v => !v)} />}
+              rightElement={
+                <Toggle value={autoDownload} onToggle={() => setAutoDownload(v => !v)} />
+              }
             />
           </SectionCard>
         </Section>
@@ -154,7 +171,9 @@ export function SettingsScreen() {
               subtitle="Notify when downloads complete"
               showArrow={false}
               divider={false}
-              rightElement={<Toggle value={notifications} onToggle={() => setNotifications(v => !v)} />}
+              rightElement={
+                <Toggle value={notifications} onToggle={() => setNotifications(v => !v)} />
+              }
             />
           </SectionCard>
         </Section>
@@ -186,17 +205,28 @@ export function SettingsScreen() {
 
         {/* ── App Info Card ──────────────────────────────────────────────────── */}
         <AppInfoCard style={{ backgroundColor: colors.surface, borderColor: colors.border }}>
-          <AppLogoWrap style={{ backgroundColor: colors.primaryBgSubtle, borderColor: colors.primaryBorder }}>
+          <AppLogoWrap
+            style={{ backgroundColor: colors.primaryBgSubtle, borderColor: colors.primaryBorder }}
+          >
             <Ionicons name="cloud-download" size={30} color={colors.primary} />
           </AppLogoWrap>
           <AppName style={{ color: colors.textPrimary }}>Asaan Download</AppName>
           <AppTagline style={{ color: colors.textMuted }}>
             Download videos, audio & playlists{'\n'}from 1000+ websites with ease.
           </AppTagline>
-          <VersionBadge style={{ backgroundColor: colors.primaryBgSubtle, borderColor: colors.primaryBorder }}>
+          <VersionBadge
+            style={{ backgroundColor: colors.primaryBgSubtle, borderColor: colors.primaryBorder }}
+          >
             <VersionText style={{ color: colors.primaryText }}>Version 1.0.0 — Beta</VersionText>
           </VersionBadge>
-          <Text style={{ fontFamily: fonts.regular, fontSize: 11, color: colors.textMuted, marginTop: 4 }}>
+          <Text
+            style={{
+              fontFamily: fonts.regular,
+              fontSize: 11,
+              color: colors.textMuted,
+              marginTop: 4,
+            }}
+          >
             © {new Date().getFullYear()} TacticMinds. All rights reserved.
           </Text>
         </AppInfoCard>
