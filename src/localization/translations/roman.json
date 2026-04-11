@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Asaan Dealing",
+    "appName": "Asaan Download",
     "loading": "Load ho raha hai...",
     "error": "Kuch ghalat ho gaya",
     "retry": "Dobara koshish karein",
@@ -32,9 +32,9 @@
   },
   "home": {
     "welcomeTo": "Khush Aamdeed",
-    "title": "Asaan Dealing",
-    "tagline": "آپ کے بھروسے کا پلیٹ فارم",
-    "subtitle": "Aapka bharosemand dealing platform",
+    "title": "Asaan Download",
+    "tagline": "آپ کے بھروسے کا ڈاؤن لوڈ پلیٹ فارم",
+    "subtitle": "Aapka bharosemand download platform",
     "underDev": "App abhi ban rahi hai",
     "selectLang": "Zabaan chunein"
   },
@@ -85,6 +85,6 @@
     "goHome": "Home par jao"
   },
   "splash": {
-    "subtitle": "Aap ka bharosemand marketplace"
+    "subtitle": "Aap ka bharosemand download platform"
   }
 }

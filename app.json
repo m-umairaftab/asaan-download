@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Asaan Dealing",
-    "slug": "asaan-dealing-app",
+    "name": "Asaan Download",
+    "slug": "asaan-download-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/asaan_dealing.png",
-    "scheme": "asaandealing",
+    "icon": "./assets/images/logo.png",
+    "scheme": "asaandownload",
     "userInterfaceStyle": "automatic",
     "runtimeVersion": {
       "policy": "appVersion"
@@ -15,33 +15,32 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.tacticminds.asaandealing"
+      "bundleIdentifier": "com.tacticminds.asaandownload"
     },
     "android": {
-      "package": "com.tacticminds.asaandealing",
+      "package": "com.tacticminds.asaandownload",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#E8F4FF",
+        "foregroundImage": "./assets/images/logo.png",
+        "monochromeImage": "./assets/images/logo.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/asaan_dealing.png"
+      "favicon": "./assets/images/logo.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/asaan_dealing.png",
+          "image": "./assets/images/logo.png",
           "imageWidth": 180,
           "resizeMode": "contain",
           "backgroundColor": "#FAFCFE",
           "dark": {
-            "image": "./assets/images/asaan_dealing.png",
+            "image": "./assets/images/logo.png",
             "backgroundColor": "#151718"
           }
         }
@@ -49,8 +48,8 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/images/asaan_dealing.png",
-          "color": "#0077CC",
+          "icon": "./assets/images/logo.png",
+          "color": "#0280D0",
           "defaultChannel": "default",
           "sounds": []
         }

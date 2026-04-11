@@ -11,6 +11,7 @@
  */
 
 import { useTheme } from '@/theme';
+import LogoSvg from '@assets/images/logo.svg';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -372,8 +373,7 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
       />
 
       {/* ── Logo ───────────────────────────────────────────────────────── */}
-      <Animated.Image
-        source={require('../../../../assets/images/asaan_dealing.png')}
+      <Animated.View
         style={[
           styles.logo,
           {
@@ -381,8 +381,9 @@ export function AnimatedSplash({ onFinished }: AnimatedSplashProps) {
             transform: [{ scale: logoScale }, { scale: logoPulse }],
           },
         ]}
-        resizeMode="contain"
-      />
+      >
+        <LogoSvg width={LOGO_SIZE} height={LOGO_SIZE} />
+      </Animated.View>
 
       {/* ── Text card ──────────────────────────────────────────────────── */}
       <Animated.View

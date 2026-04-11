@@ -1,4 +1,4 @@
-import { blackAlpha, green, slate } from './colors';
+import { blackAlpha, blue, slate } from './colors';
 
 export const lightColors = {
   // Backgrounds
@@ -8,19 +8,19 @@ export const lightColors = {
   surfaceRaised: slate.slate2,
   surfaceOverlay: 'rgba(255,255,255,0.95)',
 
-  // Primary (Green)
-  primaryBase: green.green1,
-  primaryBgSubtle: green.green2,
-  primaryBg: green.green3,
-  primaryBgHover: green.green4,
-  primaryBgActive: green.green5,
-  primaryLine: green.green6,
-  primaryBorder: green.green7,
-  primaryBorderHover: green.green8,
-  primary: green.green9,
-  primaryHover: green.green10,
-  primaryText: green.green11,
-  primaryTextContrast: green.green12,
+  // Primary (Blue)
+  primaryBase: blue.blue1,
+  primaryBgSubtle: blue.blue2,
+  primaryBg: blue.blue3,
+  primaryBgHover: blue.blue4,
+  primaryBgActive: blue.blue5,
+  primaryLine: blue.blue6,
+  primaryBorder: blue.blue7,
+  primaryBorderHover: blue.blue8,
+  primary: blue.blue9,
+  primaryHover: blue.blue10,
+  primaryText: blue.blue11,
+  primaryTextContrast: blue.blue12,
 
   // Neutral scale
   neutral1: slate.slate1,
@@ -43,7 +43,7 @@ export const lightColors = {
   // Borders
   border: slate.slate6,
   borderStrong: slate.slate8,
-  borderFocus: green.green8,
+  borderFocus: blue.blue8,
 
   // Semantic
   success: '#16A34A',
@@ -67,7 +67,7 @@ export const lightColors = {
   // Tab bar
   tabBar: '#FFFFFF',
   tabBarBorder: slate.slate4,
-  tabActive: green.green9,
+  tabActive: blue.blue9,
   tabInactive: slate.slate9,
 } as const;
 

@@ -1,4 +1,4 @@
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Styled from 'styled-components/native';
 
 export const ScreenRoot = Styled(View)({
@@ -94,11 +94,6 @@ export const LogoCard = Styled(View)({
   alignItems: 'center',
   justifyContent: 'center',
   marginBottom: 32,
-});
-
-export const LogoImage = Styled(Image)({
-  width: 96,
-  height: 96,
 });
 
 export const WelcomeText = Styled(Text)({

@@ -1,5 +1,5 @@
 ---
-description: Core Expo React Native architecture and folder ownership rules for Asaan Dealing
+description: Core Expo React Native architecture and folder ownership rules for Asaan Download
 ---
 
 # React Native Core Architecture

@@ -1,6 +1,7 @@
 import { useLanguage } from '@/hooks';
 import { ThemeMode, fonts, useTheme } from '@/theme';
 import { clamp } from '@/utils/math';
+import LogoSvg from '@assets/images/logo.svg';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +14,6 @@ import {
   IconCircleButton,
   LanguageOption,
   LogoCard,
-  LogoImage,
   MainContent,
   ModalBackdrop,
   ModalCard,
@@ -223,11 +223,7 @@ export function HomeScreen() {
             marginBottom: responsive.logoMarginBottom,
           }}
         >
-          <LogoImage
-            source={require('../../../assets/images/asaan_dealing.png')}
-            resizeMode="contain"
-            style={{ width: responsive.logoImageSize, height: responsive.logoImageSize }}
-          />
+          <LogoSvg width={responsive.logoImageSize} height={responsive.logoImageSize} />
         </LogoCard>
 
         <WelcomeText

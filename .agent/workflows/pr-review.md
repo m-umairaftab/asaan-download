@@ -1,8 +1,8 @@
 ---
-description: PR review rules for Asaan Dealing mobile (Roman Urdu summary, severity first, strict line matching)
+description: PR review rules for Asaan Download mobile (Roman Urdu summary, severity first, strict line matching)
 ---
 
-# PR Review Workflow — Asaan Dealing
+# PR Review Workflow — Asaan Download
 
 ## Setup
 

@@ -1,5 +1,5 @@
 ---
-description: Delivery hygiene, validation checks, and commit rules for Asaan Dealing mobile
+description: Delivery hygiene, validation checks, and commit rules for Asaan Download mobile
 ---
 
 # Delivery Quality and Commits

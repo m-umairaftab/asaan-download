@@ -21,7 +21,7 @@ export const BASE_URL = resolveEnv(
 export const SOCKET_URL = resolveEnv(
   SOCKET_URL_FROM_ENV,
   'EXPO_PUBLIC_SOCKET_URL',
-  'http://localhost:3000/asaan_dealing'
+  'http://localhost:3000/asaan_download'
 );
 
 export const envConfig = {

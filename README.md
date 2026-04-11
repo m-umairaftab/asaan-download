@@ -1,4 +1,4 @@
-# Asaan Dealing Mobile
+# Asaan Download Mobile
 
 React Native mobile app built with Expo Router, Redux Toolkit, React Query, and i18n.
 
@@ -19,7 +19,7 @@ React Native mobile app built with Expo Router, Redux Toolkit, React Query, and 
 
    ```env
    EXPO_PUBLIC_API_BASE_URL=http://localhost:3000/
-   EXPO_PUBLIC_SOCKET_URL=http://localhost:3000/asaan_dealing
+   EXPO_PUBLIC_SOCKET_URL=http://localhost:3000/asaan_download
    ```
 
 3. Start the app

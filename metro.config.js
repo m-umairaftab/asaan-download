@@ -5,13 +5,16 @@ const { getDefaultConfig } = require('expo/metro-config');
 const config = getDefaultConfig(__dirname);
 
 // ─── Source Extensions ────────────────────────────────────────────────────────
-// Add support for .cjs modules (some packages ship CommonJS)
+config.transformer.babelTransformerPath = require.resolve('react-native-svg-transformer/expo');
+
 if (!config.resolver.sourceExts.includes('cjs')) {
   config.resolver.sourceExts.push('cjs');
 }
 
-// ─── Asset Extensions ─────────────────────────────────────────────────────────
-// Ensure SVG files are treated as assets (add svg support if needed later)
-// config.transformer.babelTransformerPath = require.resolve('react-native-svg-transformer')
+if (!config.resolver.sourceExts.includes('svg')) {
+  config.resolver.sourceExts.push('svg');
+}
+
+config.resolver.assetExts = config.resolver.assetExts.filter(ext => ext !== 'svg');
 
 module.exports = config;

@@ -1,4 +1,4 @@
-import { blackAlpha, greenDark, slateDark } from './colors';
+import { blackAlpha, blueDark, slateDark } from './colors';
 import type { TColors } from './colors.light';
 
 export const darkColors = {
@@ -9,19 +9,19 @@ export const darkColors = {
   surfaceRaised: slateDark.slate4,
   surfaceOverlay: 'rgba(15,20,25,0.95)',
 
-  // Primary (Green)
-  primaryBase: greenDark.green1,
-  primaryBgSubtle: greenDark.green2,
-  primaryBg: greenDark.green3,
-  primaryBgHover: greenDark.green4,
-  primaryBgActive: greenDark.green5,
-  primaryLine: greenDark.green6,
-  primaryBorder: greenDark.green7,
-  primaryBorderHover: greenDark.green8,
-  primary: greenDark.green9,
-  primaryHover: greenDark.green10,
-  primaryText: greenDark.green11,
-  primaryTextContrast: greenDark.green12,
+  // Primary (Blue)
+  primaryBase: blueDark.blue1,
+  primaryBgSubtle: blueDark.blue2,
+  primaryBg: blueDark.blue3,
+  primaryBgHover: blueDark.blue4,
+  primaryBgActive: blueDark.blue5,
+  primaryLine: blueDark.blue6,
+  primaryBorder: blueDark.blue7,
+  primaryBorderHover: blueDark.blue8,
+  primary: blueDark.blue9,
+  primaryHover: blueDark.blue10,
+  primaryText: blueDark.blue11,
+  primaryTextContrast: blueDark.blue12,
 
   // Neutral scale
   neutral1: slateDark.slate1,
@@ -44,7 +44,7 @@ export const darkColors = {
   // Borders
   border: slateDark.slate6,
   borderStrong: slateDark.slate8,
-  borderFocus: greenDark.green8,
+  borderFocus: blueDark.blue8,
 
   // Semantic
   success: '#4ADE80',
@@ -68,6 +68,6 @@ export const darkColors = {
   // Tab bar
   tabBar: slateDark.slate2,
   tabBarBorder: slateDark.slate5,
-  tabActive: greenDark.green9,
+  tabActive: blueDark.blue9,
   tabInactive: slateDark.slate9,
 } as const satisfies TColors;

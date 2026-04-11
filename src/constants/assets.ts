@@ -5,6 +5,6 @@
  */
 
 export const Images = {
-  ICON: require('../../assets/images/icon.png'),
-  SPLASH: require('../../assets/images/splash-icon.png'),
+  ICON: require('../../assets/images/logo.png'),
+  SPLASH: require('../../assets/images/logo.png'),
 } as const;

@@ -1,5 +1,5 @@
 ---
-description: Styling, theme tokens, typography, RTL, and accessibility rules for Asaan Dealing mobile
+description: Styling, theme tokens, typography, RTL, and accessibility rules for Asaan Download mobile
 ---
 
 # Styling, Theme, i18n, and Accessibility

@@ -109,8 +109,8 @@ export const shadows = {
     shadowRadius: 16,
     elevation: 8,
   },
-  green: {
-    shadowColor: 'hsl(151, 55%, 41.5%)',
+  blue: {
+    shadowColor: 'hsl(203, 97%, 41.0%)',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.28,
     shadowRadius: 12,

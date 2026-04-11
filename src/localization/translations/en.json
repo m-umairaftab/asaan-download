@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Asaan Dealing",
+    "appName": "Asaan Download",
     "loading": "Loading...",
     "error": "Something went wrong",
     "retry": "Try Again",
@@ -32,9 +32,9 @@
   },
   "home": {
     "welcomeTo": "Welcome to",
-    "title": "Asaan Dealing",
-    "tagline": "آپ کے بھروسے کا پلیٹ فارم",
-    "subtitle": "Your Trusted Dealing Platform",
+    "title": "Asaan Download",
+    "tagline": "آپ کے بھروسے کا ڈاؤن لوڈ پلیٹ فارم",
+    "subtitle": "Your Trusted Download Platform",
     "underDev": "App is under development",
     "selectLang": "Select Language"
   },
@@ -85,6 +85,6 @@
     "goHome": "Go to Home"
   },
   "splash": {
-    "subtitle": "Your trusted marketplace"
+    "subtitle": "Your trusted download platform"
   }
 }

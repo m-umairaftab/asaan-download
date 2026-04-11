@@ -1,5 +1,5 @@
 ---
-description: TypeScript rules for Asaan Dealing mobile (strict typing, naming, imports)
+description: TypeScript rules for Asaan Download mobile (strict typing, naming, imports)
 ---
 
 # TypeScript Best Practices
